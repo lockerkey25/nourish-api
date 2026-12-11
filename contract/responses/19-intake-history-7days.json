@@ -1,0 +1,327 @@
+{
+  "body": {
+    "dates": [
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11"
+    ],
+    "food": {
+      "calcium_mg": [
+        1120.9,
+        1221.2,
+        1026.5,
+        619.0,
+        552.0,
+        895.6,
+        null
+      ],
+      "cholesterol_mg": [
+        228.2,
+        659.4,
+        313.0,
+        170.2,
+        650.5,
+        811.0,
+        null
+      ],
+      "fat_g": [
+        61.6,
+        71.0,
+        64.6,
+        31.4,
+        36.8,
+        60.3,
+        null
+      ],
+      "iron_mg": [
+        10.7,
+        10.9,
+        9.8,
+        7.6,
+        9.4,
+        8.6,
+        null
+      ],
+      "kcal": [
+        1716.6,
+        1705.6,
+        1594.7,
+        1201.7,
+        1365.8,
+        1501.4,
+        null
+      ],
+      "protein_g": [
+        82.2,
+        89.9,
+        105.4,
+        67.4,
+        92.1,
+        106.9,
+        null
+      ],
+      "sodium_mg": [
+        3010.8,
+        3082.8,
+        2318.6,
+        2072.0,
+        2475.2,
+        2449.7,
+        null
+      ],
+      "sugar_g": [
+        91.3,
+        72.1,
+        59.4,
+        54.1,
+        54.3,
+        58.0,
+        null
+      ],
+      "vitamin_b12_mcg": [
+        7.68,
+        8.71,
+        7.66,
+        2.34,
+        3.27,
+        6.78,
+        null
+      ],
+      "vitamin_c_mg": [
+        32.32,
+        11.73,
+        112.45,
+        89.26,
+        86.98,
+        94.03,
+        null
+      ],
+      "vitamin_d_mcg": [
+        7.49,
+        11.35,
+        9.82,
+        5.37,
+        3.07,
+        7.3,
+        null
+      ]
+    },
+    "meals_logged": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "meals_missed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nutrients": [
+      "kcal",
+      "protein_g",
+      "fat_g",
+      "cholesterol_mg",
+      "sodium_mg",
+      "iron_mg",
+      "calcium_mg",
+      "sugar_g",
+      "vitamin_c_mg",
+      "vitamin_d_mcg",
+      "vitamin_b12_mcg"
+    ],
+    "resident_id": 1,
+    "summary": {
+      "average": {
+        "calcium_mg": 905.9,
+        "cholesterol_mg": 472.1,
+        "fat_g": 54.3,
+        "iron_mg": 9.5,
+        "kcal": 1514.3,
+        "protein_g": 90.6,
+        "sodium_mg": 2568.2,
+        "sugar_g": 64.9,
+        "vitamin_b12_mcg": 506.07,
+        "vitamin_c_mg": 71.13,
+        "vitamin_d_mcg": 7.4
+      },
+      "days_with_full_logs": 6,
+      "meals_missed": 0,
+      "severe_alerts": [
+        "Cholesterol high",
+        "Sodium high",
+        "Sugar high",
+        "Vitamin D low"
+      ],
+      "warning_alerts": [
+        "Calories low",
+        "Calcium low",
+        "Vitamin C low"
+      ]
+    },
+    "targets": {
+      "calcium_mg": {
+        "max": 2000,
+        "min": 1200
+      },
+      "cholesterol_mg": {
+        "max": 300,
+        "min": null
+      },
+      "iron_mg": {
+        "max": 45,
+        "min": 8
+      },
+      "kcal": {
+        "max": null,
+        "min": 2000
+      },
+      "protein_g": {
+        "max": null,
+        "min": 81.7
+      },
+      "sodium_mg": {
+        "max": 1500,
+        "min": null
+      },
+      "sugar_g": {
+        "max": 50,
+        "min": null
+      },
+      "vitamin_b12_mcg": {
+        "max": null,
+        "min": 2.4
+      },
+      "vitamin_c_mg": {
+        "max": 2000,
+        "min": 90
+      },
+      "vitamin_d_mcg": {
+        "max": 100,
+        "min": 20
+      }
+    },
+    "total": {
+      "calcium_mg": [
+        1120.9,
+        1221.2,
+        1026.5,
+        619.0,
+        552.0,
+        895.6,
+        null
+      ],
+      "cholesterol_mg": [
+        228.2,
+        659.4,
+        313.0,
+        170.2,
+        650.5,
+        811.0,
+        null
+      ],
+      "fat_g": [
+        61.6,
+        71.0,
+        64.6,
+        31.4,
+        36.8,
+        60.3,
+        null
+      ],
+      "iron_mg": [
+        10.7,
+        10.9,
+        9.8,
+        7.6,
+        9.4,
+        8.6,
+        null
+      ],
+      "kcal": [
+        1716.6,
+        1705.6,
+        1594.7,
+        1201.7,
+        1365.8,
+        1501.4,
+        null
+      ],
+      "protein_g": [
+        82.2,
+        89.9,
+        105.4,
+        67.4,
+        92.1,
+        106.9,
+        null
+      ],
+      "sodium_mg": [
+        3010.8,
+        3082.8,
+        2318.6,
+        2072.0,
+        2475.2,
+        2449.7,
+        null
+      ],
+      "sugar_g": [
+        91.3,
+        72.1,
+        59.4,
+        54.1,
+        54.3,
+        58.0,
+        null
+      ],
+      "vitamin_b12_mcg": [
+        507.68,
+        508.71,
+        507.66,
+        502.34,
+        503.27,
+        506.78,
+        null
+      ],
+      "vitamin_c_mg": [
+        32.32,
+        11.73,
+        112.45,
+        89.26,
+        86.98,
+        94.03,
+        null
+      ],
+      "vitamin_d_mcg": [
+        7.49,
+        11.35,
+        9.82,
+        5.37,
+        3.07,
+        7.3,
+        null
+      ]
+    },
+    "weight_kg": [
+      82.0,
+      81.7,
+      82.2,
+      82.2,
+      81.9,
+      81.7,
+      null
+    ]
+  },
+  "status": 200
+}

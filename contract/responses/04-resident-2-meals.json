@@ -1,0 +1,220 @@
+{
+  "body": [
+    {
+      "id": 4,
+      "items": [
+        {
+          "allergens": [
+            "dairy"
+          ],
+          "calcium_mg": 209.0,
+          "cholesterol_mg": 14.0,
+          "fat_g": 3.5,
+          "fdc_id": null,
+          "food_group": "dairy",
+          "id": 17,
+          "iron_mg": 0.1,
+          "kcal": 147.0,
+          "name": "Vanilla yogurt",
+          "protein_g": 5.9,
+          "servings": 1.0,
+          "sodium_mg": 81.0,
+          "sugar_g": 22.0,
+          "texture": "pureed",
+          "vitamin_b12_mcg": 0.9,
+          "vitamin_c_mg": 1.0,
+          "vitamin_d_mcg": 0.1
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 21.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 3.6,
+          "fdc_id": null,
+          "food_group": "grain",
+          "id": 11,
+          "iron_mg": 2.1,
+          "kcal": 166.0,
+          "name": "Oatmeal",
+          "protein_g": 5.9,
+          "servings": 1.0,
+          "sodium_mg": 49.0,
+          "sugar_g": 0.6,
+          "texture": "soft",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 0.0
+        },
+        {
+          "allergens": [
+            "egg"
+          ],
+          "calcium_mg": 43.0,
+          "cholesterol_mg": 372.0,
+          "fat_g": 11.0,
+          "fdc_id": null,
+          "food_group": "protein",
+          "id": 4,
+          "iron_mg": 1.2,
+          "kcal": 148.0,
+          "name": "Scrambled eggs",
+          "protein_g": 10.0,
+          "servings": 1.0,
+          "sodium_mg": 180.0,
+          "sugar_g": 1.2,
+          "texture": "soft",
+          "vitamin_b12_mcg": 1.1,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 2.2
+        }
+      ],
+      "meal_date": "2026-12-11",
+      "meal_type": "breakfast",
+      "resident_id": 2,
+      "status": "served"
+    },
+    {
+      "id": 5,
+      "items": [
+        {
+          "allergens": [
+            "dairy"
+          ],
+          "calcium_mg": 24.0,
+          "cholesterol_mg": 15.0,
+          "fat_g": 4.5,
+          "fdc_id": null,
+          "food_group": "grain",
+          "id": 8,
+          "iron_mg": 0.3,
+          "kcal": 119.0,
+          "name": "Mashed potatoes",
+          "protein_g": 2.0,
+          "servings": 1.0,
+          "sodium_mg": 330.0,
+          "sugar_g": 1.8,
+          "texture": "soft",
+          "vitamin_b12_mcg": 0.1,
+          "vitamin_c_mg": 7.4,
+          "vitamin_d_mcg": 0.1
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 18.0,
+          "cholesterol_mg": 70.0,
+          "fat_g": 13.0,
+          "fdc_id": null,
+          "food_group": "protein",
+          "id": 3,
+          "iron_mg": 2.4,
+          "kcal": 218.0,
+          "name": "Minced beef with gravy",
+          "protein_g": 19.0,
+          "servings": 1.0,
+          "sodium_mg": 450.0,
+          "sugar_g": 1.0,
+          "texture": "minced",
+          "vitamin_b12_mcg": 2.4,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 0.0
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 20.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 0.1,
+          "fdc_id": null,
+          "food_group": "vegetable",
+          "id": 13,
+          "iron_mg": 0.3,
+          "kcal": 27.0,
+          "name": "Pureed carrots",
+          "protein_g": 0.6,
+          "servings": 1.0,
+          "sodium_mg": 45.0,
+          "sugar_g": 3.4,
+          "texture": "pureed",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 3.6,
+          "vitamin_d_mcg": 0.0
+        }
+      ],
+      "meal_date": "2026-12-11",
+      "meal_type": "lunch",
+      "resident_id": 2,
+      "status": "served"
+    },
+    {
+      "id": 6,
+      "items": [
+        {
+          "allergens": [],
+          "calcium_mg": 10.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 0.2,
+          "fdc_id": null,
+          "food_group": "grain",
+          "id": 9,
+          "iron_mg": 1.2,
+          "kcal": 112.0,
+          "name": "White rice",
+          "protein_g": 2.1,
+          "servings": 1.0,
+          "sodium_mg": 1.0,
+          "sugar_g": 0.0,
+          "texture": "regular",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 0.0
+        },
+        {
+          "allergens": [
+            "fish"
+          ],
+          "calcium_mg": 13.0,
+          "cholesterol_mg": 63.0,
+          "fat_g": 8.1,
+          "fdc_id": null,
+          "food_group": "protein",
+          "id": 1,
+          "iron_mg": 0.4,
+          "kcal": 175.0,
+          "name": "Baked salmon",
+          "protein_g": 25.0,
+          "servings": 1.0,
+          "sodium_mg": 52.0,
+          "sugar_g": 0.0,
+          "texture": "regular",
+          "vitamin_b12_mcg": 3.2,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 14.3
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 47.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 0.3,
+          "fdc_id": null,
+          "food_group": "vegetable",
+          "id": 12,
+          "iron_mg": 0.5,
+          "kcal": 27.0,
+          "name": "Steamed broccoli",
+          "protein_g": 1.9,
+          "servings": 1.0,
+          "sodium_mg": 32.0,
+          "sugar_g": 1.7,
+          "texture": "regular",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 51.5,
+          "vitamin_d_mcg": 0.0
+        }
+      ],
+      "meal_date": "2026-12-11",
+      "meal_type": "dinner",
+      "resident_id": 2,
+      "status": "served"
+    }
+  ],
+  "status": 200
+}

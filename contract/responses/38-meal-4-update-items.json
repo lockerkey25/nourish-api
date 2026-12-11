@@ -1,0 +1,74 @@
+{
+  "body": {
+    "id": 4,
+    "items": [
+      {
+        "allergens": [
+          "dairy"
+        ],
+        "calcium_mg": 209.0,
+        "cholesterol_mg": 14.0,
+        "fat_g": 3.5,
+        "fdc_id": null,
+        "food_group": "dairy",
+        "id": 17,
+        "iron_mg": 0.1,
+        "kcal": 147.0,
+        "name": "Vanilla yogurt",
+        "protein_g": 5.9,
+        "servings": 1.0,
+        "sodium_mg": 81.0,
+        "sugar_g": 22.0,
+        "texture": "pureed",
+        "vitamin_b12_mcg": 0.9,
+        "vitamin_c_mg": 1.0,
+        "vitamin_d_mcg": 0.1
+      },
+      {
+        "allergens": [],
+        "calcium_mg": 21.0,
+        "cholesterol_mg": 0.0,
+        "fat_g": 3.6,
+        "fdc_id": null,
+        "food_group": "grain",
+        "id": 11,
+        "iron_mg": 2.1,
+        "kcal": 166.0,
+        "name": "Oatmeal",
+        "protein_g": 5.9,
+        "servings": 1.0,
+        "sodium_mg": 49.0,
+        "sugar_g": 0.6,
+        "texture": "soft",
+        "vitamin_b12_mcg": 0.0,
+        "vitamin_c_mg": 0.0,
+        "vitamin_d_mcg": 0.0
+      },
+      {
+        "allergens": [],
+        "calcium_mg": 10.0,
+        "cholesterol_mg": 0.0,
+        "fat_g": 0.2,
+        "fdc_id": null,
+        "food_group": "grain",
+        "id": 9,
+        "iron_mg": 1.2,
+        "kcal": 112.0,
+        "name": "White rice",
+        "protein_g": 2.1,
+        "servings": 1.0,
+        "sodium_mg": 1.0,
+        "sugar_g": 0.0,
+        "texture": "regular",
+        "vitamin_b12_mcg": 0.0,
+        "vitamin_c_mg": 0.0,
+        "vitamin_d_mcg": 0.0
+      }
+    ],
+    "meal_date": "2026-12-11",
+    "meal_type": "breakfast",
+    "resident_id": 2,
+    "status": "served"
+  },
+  "status": 200
+}

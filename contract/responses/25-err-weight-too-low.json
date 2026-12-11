@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "weight_kg must be between 30 and 200"
+  },
+  "status": 422
+}

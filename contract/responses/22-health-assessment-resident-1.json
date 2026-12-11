@@ -1,0 +1,23 @@
+{
+  "body": {
+    "flags": [
+      {
+        "condition": "Anemia",
+        "reason": "(mock) Average iron intake is below the recommended minimum.",
+        "severity": "medium"
+      }
+    ],
+    "menu_suggestions": [
+      "Minced beef with gravy",
+      "Spinach (creamed)"
+    ],
+    "recommendations": [
+      {
+        "action": "Review with doctor",
+        "detail": "(mock) Consider a serum ferritin test."
+      }
+    ],
+    "summary": "(mock) Gemini was not called. This is placeholder decision-support text."
+  },
+  "status": 200
+}

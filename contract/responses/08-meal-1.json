@@ -1,0 +1,99 @@
+{
+  "body": {
+    "id": 1,
+    "items": [
+      {
+        "allergens": [
+          "dairy"
+        ],
+        "calcium_mg": 202.0,
+        "cholesterol_mg": 27.0,
+        "fat_g": 9.3,
+        "fdc_id": null,
+        "food_group": "dairy",
+        "id": 7,
+        "iron_mg": 0.2,
+        "kcal": 113.0,
+        "name": "Cheese pieces",
+        "protein_g": 7.0,
+        "servings": 1.0,
+        "sodium_mg": 174.0,
+        "sugar_g": 0.1,
+        "texture": "regular",
+        "vitamin_b12_mcg": 0.3,
+        "vitamin_c_mg": 0.0,
+        "vitamin_d_mcg": 0.2
+      },
+      {
+        "allergens": [],
+        "calcium_mg": 9.0,
+        "cholesterol_mg": 0.0,
+        "fat_g": 0.2,
+        "fdc_id": null,
+        "food_group": "fruit",
+        "id": 6,
+        "iron_mg": 0.3,
+        "kcal": 24.0,
+        "name": "Sliced strawberries",
+        "protein_g": 0.5,
+        "servings": 1.0,
+        "sodium_mg": 1.0,
+        "sugar_g": 4.9,
+        "texture": "regular",
+        "vitamin_b12_mcg": 0.0,
+        "vitamin_c_mg": 42.0,
+        "vitamin_d_mcg": 0.0
+      },
+      {
+        "allergens": [
+          "gluten"
+        ],
+        "calcium_mg": 30.0,
+        "cholesterol_mg": 0.0,
+        "fat_g": 2.0,
+        "fdc_id": null,
+        "food_group": "grain",
+        "id": 10,
+        "iron_mg": 1.5,
+        "kcal": 128.0,
+        "name": "Whole wheat toast",
+        "protein_g": 5.0,
+        "servings": 1.0,
+        "sodium_mg": 159.0,
+        "sugar_g": 1.5,
+        "texture": "regular",
+        "vitamin_b12_mcg": 0.0,
+        "vitamin_c_mg": 0.0,
+        "vitamin_d_mcg": 0.0
+      },
+      {
+        "allergens": [
+          "egg",
+          "dairy"
+        ],
+        "calcium_mg": 50.0,
+        "cholesterol_mg": 380.0,
+        "fat_g": 11.5,
+        "fdc_id": null,
+        "food_group": "protein",
+        "id": 5,
+        "iron_mg": 1.3,
+        "kcal": 154.0,
+        "name": "Omelette",
+        "protein_g": 11.0,
+        "servings": 1.0,
+        "sodium_mg": 200.0,
+        "sugar_g": 1.0,
+        "texture": "regular",
+        "vitamin_b12_mcg": 1.1,
+        "vitamin_c_mg": 0.0,
+        "vitamin_d_mcg": 2.2
+      }
+    ],
+    "meal_date": "2026-12-11",
+    "meal_type": "breakfast",
+    "resident_id": 1,
+    "status": "served"
+  },
+  "status": 200
+}

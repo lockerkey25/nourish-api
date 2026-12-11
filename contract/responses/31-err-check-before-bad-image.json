@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "invalid image: not a readable image"
+  },
+  "status": 400
+}

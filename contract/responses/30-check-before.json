@@ -1,0 +1,39 @@
+{
+  "body": {
+    "diet_alerts": [],
+    "extra_items": [],
+    "menu_items_visible": [
+      {
+        "confidence": "high",
+        "description": "(mock) Cheese pieces present",
+        "id": 7,
+        "name": "Cheese pieces",
+        "visible": true
+      },
+      {
+        "confidence": "high",
+        "description": "(mock) Sliced strawberries present",
+        "id": 6,
+        "name": "Sliced strawberries",
+        "visible": true
+      },
+      {
+        "confidence": "high",
+        "description": "(mock) Whole wheat toast present",
+        "id": 10,
+        "name": "Whole wheat toast",
+        "visible": true
+      },
+      {
+        "confidence": "high",
+        "description": "(mock) Omelette present",
+        "id": 5,
+        "name": "Omelette",
+        "visible": true
+      }
+    ],
+    "preference_conflicts": [],
+    "quality": "ok"
+  },
+  "status": 200
+}

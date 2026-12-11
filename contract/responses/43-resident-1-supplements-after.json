@@ -1,0 +1,53 @@
+{
+  "body": [
+    {
+      "amount_per_tablet": 500.0,
+      "id": 5,
+      "name": "Calcium",
+      "nutrient": "calcium_mg",
+      "tablets": 0,
+      "unit": "mg"
+    },
+    {
+      "amount_per_tablet": 65.0,
+      "id": 4,
+      "name": "Iron",
+      "nutrient": "iron_mg",
+      "tablets": 0,
+      "unit": "mg"
+    },
+    {
+      "amount_per_tablet": 1.0,
+      "id": 6,
+      "name": "Omega-3",
+      "nutrient": "fat_g",
+      "tablets": 0,
+      "unit": "g"
+    },
+    {
+      "amount_per_tablet": 500.0,
+      "id": 3,
+      "name": "Vitamin B12",
+      "nutrient": "vitamin_b12_mcg",
+      "tablets": 1,
+      "unit": "mcg"
+    },
+    {
+      "amount_per_tablet": 500.0,
+      "id": 1,
+      "name": "Vitamin C",
+      "nutrient": "vitamin_c_mg",
+      "tablets": 2,
+      "unit": "mg"
+    },
+    {
+      "amount_per_tablet": 25.0,
+      "id": 2,
+      "name": "Vitamin D3",
+      "nutrient": "vitamin_d_mcg",
+      "tablets": 0,
+      "unit": "mcg"
+    }
+  ],
+  "status": 200
+}

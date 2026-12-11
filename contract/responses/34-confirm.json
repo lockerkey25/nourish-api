@@ -1,0 +1,25 @@
+{
+  "body": {
+    "adjusted_items": [
+      7,
+      6,
+      5
+    ],
+    "meal_id": 1,
+    "overall_percent_eaten": 37,
+    "totals_consumed": {
+      "calcium_mg": 214.0,
+      "cholesterol_mg": 27.0,
+      "fat_g": 9.9,
+      "iron_mg": 0.7,
+      "kcal": 157.0,
+      "protein_g": 8.4,
+      "sodium_mg": 214.3,
+      "sugar_g": 3.0,
+      "vitamin_b12_mcg": 0.3,
+      "vitamin_c_mg": 21.0,
+      "vitamin_d_mcg": 0.2
+    }
+  },
+  "status": 200
+}

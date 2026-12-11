@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "provide percent_eaten for exactly the served items"
+  },
+  "status": 422
+}

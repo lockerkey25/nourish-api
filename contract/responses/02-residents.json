@@ -1,0 +1,89 @@
+{
+  "body": [
+    {
+      "allergies": [],
+      "conditions": [
+        "hypertension",
+        "type 2 diabetes"
+      ],
+      "diet_flags": [
+        "low_sodium"
+      ],
+      "dob": "1948-03-14",
+      "height_cm": 175.0,
+      "id": 1,
+      "medications": [
+        {
+          "dose_per_day": "1000mg",
+          "name": "Metformin"
+        },
+        {
+          "dose_per_day": "10mg",
+          "name": "Lisinopril"
+        }
+      ],
+      "name": "Mr. Okafor",
+      "preferences": [],
+      "room": "112A",
+      "sex": "male",
+      "texture": "regular"
+    },
+    {
+      "allergies": [
+        "fish"
+      ],
+      "conditions": [
+        "osteoporosis",
+        "mild dementia"
+      ],
+      "diet_flags": [],
+      "dob": "1952-07-22",
+      "height_cm": 162.0,
+      "id": 2,
+      "medications": [
+        {
+          "dose_per_day": "70mg (weekly)",
+          "name": "Alendronate"
+        },
+        {
+          "dose_per_day": "5mg",
+          "name": "Donepezil"
+        }
+      ],
+      "name": "Mrs. Lindqvist",
+      "preferences": [
+        "dislikes lemons"
+      ],
+      "room": "114B",
+      "sex": "female",
+      "texture": "soft"
+    },
+    {
+      "allergies": [],
+      "conditions": [
+        "dysphagia",
+        "chronic kidney disease stage 3"
+      ],
+      "diet_flags": [],
+      "dob": "1944-11-05",
+      "height_cm": 168.0,
+      "id": 3,
+      "medications": [
+        {
+          "dose_per_day": "40mg",
+          "name": "Furosemide"
+        },
+        {
+          "dose_per_day": "81mg",
+          "name": "Aspirin"
+        }
+      ],
+      "name": "Mr. Tanaka",
+      "preferences": [],
+      "room": "120A",
+      "sex": "male",
+      "texture": "pureed"
+    }
+  ],
+  "status": 200
+}

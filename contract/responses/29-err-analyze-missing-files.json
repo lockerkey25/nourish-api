@@ -1,0 +1,25 @@
+{
+  "body": {
+    "detail": [
+      {
+        "input": null,
+        "loc": [
+          "body",
+          "before"
+        ],
+        "msg": "Field required",
+        "type": "missing"
+      },
+      {
+        "input": null,
+        "loc": [
+          "body",
+          "after"
+        ],
+        "msg": "Field required",
+        "type": "missing"
+      }
+    ]
+  },
+  "status": 422
+}

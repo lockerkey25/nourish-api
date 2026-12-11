@@ -1,0 +1,29 @@
+{
+  "body": [
+    {
+      "meal_date": "2026-12-11",
+      "meal_id": 1,
+      "meal_type": "breakfast",
+      "name": "Mr. Okafor",
+      "resident_id": 1,
+      "room": "112A"
+    },
+    {
+      "meal_date": "2026-12-11",
+      "meal_id": 4,
+      "meal_type": "breakfast",
+      "name": "Mrs. Lindqvist",
+      "resident_id": 2,
+      "room": "114B"
+    },
+    {
+      "meal_date": "2026-12-11",
+      "meal_id": 7,
+      "meal_type": "breakfast",
+      "name": "Mr. Tanaka",
+      "resident_id": 3,
+      "room": "120A"
+    }
+  ],
+  "status": 200
+}

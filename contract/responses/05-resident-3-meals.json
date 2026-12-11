@@ -1,0 +1,243 @@
+{
+  "body": [
+    {
+      "id": 7,
+      "items": [
+        {
+          "allergens": [
+            "dairy"
+          ],
+          "calcium_mg": 202.0,
+          "cholesterol_mg": 27.0,
+          "fat_g": 9.3,
+          "fdc_id": null,
+          "food_group": "dairy",
+          "id": 7,
+          "iron_mg": 0.2,
+          "kcal": 113.0,
+          "name": "Cheese pieces",
+          "protein_g": 7.0,
+          "servings": 1.0,
+          "sodium_mg": 174.0,
+          "sugar_g": 0.1,
+          "texture": "regular",
+          "vitamin_b12_mcg": 0.3,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 0.2
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 9.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 0.2,
+          "fdc_id": null,
+          "food_group": "fruit",
+          "id": 6,
+          "iron_mg": 0.3,
+          "kcal": 24.0,
+          "name": "Sliced strawberries",
+          "protein_g": 0.5,
+          "servings": 1.0,
+          "sodium_mg": 1.0,
+          "sugar_g": 4.9,
+          "texture": "regular",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 42.0,
+          "vitamin_d_mcg": 0.0
+        },
+        {
+          "allergens": [
+            "gluten"
+          ],
+          "calcium_mg": 30.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 2.0,
+          "fdc_id": null,
+          "food_group": "grain",
+          "id": 10,
+          "iron_mg": 1.5,
+          "kcal": 128.0,
+          "name": "Whole wheat toast",
+          "protein_g": 5.0,
+          "servings": 1.0,
+          "sodium_mg": 159.0,
+          "sugar_g": 1.5,
+          "texture": "regular",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 0.0
+        },
+        {
+          "allergens": [
+            "egg",
+            "dairy"
+          ],
+          "calcium_mg": 50.0,
+          "cholesterol_mg": 380.0,
+          "fat_g": 11.5,
+          "fdc_id": null,
+          "food_group": "protein",
+          "id": 5,
+          "iron_mg": 1.3,
+          "kcal": 154.0,
+          "name": "Omelette",
+          "protein_g": 11.0,
+          "servings": 1.0,
+          "sodium_mg": 200.0,
+          "sugar_g": 1.0,
+          "texture": "regular",
+          "vitamin_b12_mcg": 1.1,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 2.2
+        }
+      ],
+      "meal_date": "2026-12-11",
+      "meal_type": "breakfast",
+      "resident_id": 3,
+      "status": "served"
+    },
+    {
+      "id": 8,
+      "items": [
+        {
+          "allergens": [
+            "dairy"
+          ],
+          "calcium_mg": 209.0,
+          "cholesterol_mg": 14.0,
+          "fat_g": 3.5,
+          "fdc_id": null,
+          "food_group": "dairy",
+          "id": 17,
+          "iron_mg": 0.1,
+          "kcal": 147.0,
+          "name": "Vanilla yogurt",
+          "protein_g": 5.9,
+          "servings": 1.0,
+          "sodium_mg": 81.0,
+          "sugar_g": 22.0,
+          "texture": "pureed",
+          "vitamin_b12_mcg": 0.9,
+          "vitamin_c_mg": 1.0,
+          "vitamin_d_mcg": 0.1
+        },
+        {
+          "allergens": [
+            "dairy"
+          ],
+          "calcium_mg": 24.0,
+          "cholesterol_mg": 15.0,
+          "fat_g": 4.5,
+          "fdc_id": null,
+          "food_group": "grain",
+          "id": 8,
+          "iron_mg": 0.3,
+          "kcal": 119.0,
+          "name": "Mashed potatoes",
+          "protein_g": 2.0,
+          "servings": 1.0,
+          "sodium_mg": 330.0,
+          "sugar_g": 1.8,
+          "texture": "soft",
+          "vitamin_b12_mcg": 0.1,
+          "vitamin_c_mg": 7.4,
+          "vitamin_d_mcg": 0.1
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 20.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 0.1,
+          "fdc_id": null,
+          "food_group": "vegetable",
+          "id": 13,
+          "iron_mg": 0.3,
+          "kcal": 27.0,
+          "name": "Pureed carrots",
+          "protein_g": 0.6,
+          "servings": 1.0,
+          "sodium_mg": 45.0,
+          "sugar_g": 3.4,
+          "texture": "pureed",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 3.6,
+          "vitamin_d_mcg": 0.0
+        }
+      ],
+      "meal_date": "2026-12-11",
+      "meal_type": "lunch",
+      "resident_id": 3,
+      "status": "served"
+    },
+    {
+      "id": 9,
+      "items": [
+        {
+          "allergens": [],
+          "calcium_mg": 5.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 0.1,
+          "fdc_id": null,
+          "food_group": "fruit",
+          "id": 15,
+          "iron_mg": 0.2,
+          "kcal": 52.0,
+          "name": "Applesauce",
+          "protein_g": 0.2,
+          "servings": 1.0,
+          "sodium_mg": 2.0,
+          "sugar_g": 9.8,
+          "texture": "pureed",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 0.7,
+          "vitamin_d_mcg": 0.0
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 18.0,
+          "cholesterol_mg": 70.0,
+          "fat_g": 13.0,
+          "fdc_id": null,
+          "food_group": "protein",
+          "id": 3,
+          "iron_mg": 2.4,
+          "kcal": 218.0,
+          "name": "Minced beef with gravy",
+          "protein_g": 19.0,
+          "servings": 1.0,
+          "sodium_mg": 450.0,
+          "sugar_g": 1.0,
+          "texture": "minced",
+          "vitamin_b12_mcg": 2.4,
+          "vitamin_c_mg": 0.0,
+          "vitamin_d_mcg": 0.0
+        },
+        {
+          "allergens": [],
+          "calcium_mg": 20.0,
+          "cholesterol_mg": 0.0,
+          "fat_g": 0.1,
+          "fdc_id": null,
+          "food_group": "vegetable",
+          "id": 13,
+          "iron_mg": 0.3,
+          "kcal": 27.0,
+          "name": "Pureed carrots",
+          "protein_g": 0.6,
+          "servings": 1.0,
+          "sodium_mg": 45.0,
+          "sugar_g": 3.4,
+          "texture": "pureed",
+          "vitamin_b12_mcg": 0.0,
+          "vitamin_c_mg": 3.6,
+          "vitamin_d_mcg": 0.0
+        }
+      ],
+      "meal_date": "2026-12-11",
+      "meal_type": "dinner",
+      "resident_id": 3,
+      "status": "served"
+    }
+  ],
+  "status": 200
+}

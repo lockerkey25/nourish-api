@@ -1,0 +1,8 @@
+{
+  "body": {
+    "mode": "mock",
+    "model": "gemini-3.8-flash",
+    "ok": true
+  },
+  "status": 200
+}

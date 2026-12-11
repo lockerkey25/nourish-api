@@ -1,0 +1,6 @@
+{
+  "body": {
+    "detail": "cannot edit a confirmed meal"
+  },
+  "status": 422
+}

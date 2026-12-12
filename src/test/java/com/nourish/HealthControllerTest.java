@@ -37,7 +37,8 @@ class HealthControllerTest {
     void healthReturnsOkTrue() throws Exception { // void = returns nothing; throws Exception = errors fail the test
         mockMvc.perform(get("/api/health"))              // 1. send the request
                 .andExpect(status().isOk())              // 2. expect HTTP 200 (success)
-                .andExpect(jsonPath("$.ok").value(true)); // 3. expect field "ok" to be true; $ = top of the JSON
-        // Not checked yet: "mode" and "model". Try adding those two lines yourself.
+                .andExpect(jsonPath("$.ok").value(true))  // 3. expect field "ok" to be true; $ = top of the JSON
+                .andExpect(jsonPath("$.mode").value("mock"))  // 4. same values the Python API returned,
+                .andExpect(jsonPath("$.model").value("gemini-3.8-flash")); // see contract/responses/01-health.json
     }
 }

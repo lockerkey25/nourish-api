@@ -3,6 +3,30 @@ __pycache__/
 *.pyc
 .env
 .env.local
-data/
-cache/
+legacy-python/data/
+legacy-python/cache/
 .DS_Store
+
+# --- Java / Maven / Spring Boot ---
+target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# --- IDEs ---
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache

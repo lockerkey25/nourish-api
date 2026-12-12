@@ -59,11 +59,18 @@ public class HealthController { // public = visible everywhere; the class name m
      */
     public record HealthResponse(boolean ok, String mode, String model) {}
 
+    private final NourishProperties props; // final = set once, never changed
+
+    // The constructor says what this class needs. Spring passes it in (dependency injection).
+    public HealthController(NourishProperties props) {
+        this.props = props;
+    }
+
     @GetMapping("/api/health") // run this method for HTTP GET on this path (GET = "give me something")
     public HealthResponse health() { // "HealthResponse" is the type this method returns
         // "new" creates one object. The order of values matches the record: ok, mode, model.
         // Becomes: {"ok":true,"mode":"mock","model":"gemini-3.8-flash"}
-        // The last two are hard-coded for now; moving them to configuration is the next step.
-        return new HealthResponse(true, "mock", "gemini-3.8-flash");
+        // The last two come from application.properties, through NourishProperties.
+        return new HealthResponse(true, props.mode(), props.gemini().model());
     }
 }

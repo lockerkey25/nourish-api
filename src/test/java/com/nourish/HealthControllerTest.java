@@ -20,6 +20,7 @@ package com.nourish;
 
 import org.junit.jupiter.api.Test; // JUnit: the library that finds and runs tests
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -28,6 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*; // * = all of them
 
 @WebMvcTest(HealthController.class) // start only the web layer, for this one controller. No database.
+@EnableConfigurationProperties(NourishProperties.class) // the web slice skips settings records, so ask for this one
 class HealthControllerTest {
 
     @Autowired // "Spring, give me this object" (dependency injection)

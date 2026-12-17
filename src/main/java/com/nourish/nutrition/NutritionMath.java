@@ -1,5 +1,8 @@
 package com.nourish.nutrition;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 /**
  * Nutrient maths, ported from legacy-python/app/nutrition.py.
  *
@@ -22,8 +25,15 @@ public final class NutritionMath {
         return Nutrients.fromArray(result);
     }
 
+    /**
+     * Rounds like Python's round(x, 1): to one decimal place, with an exact half going to
+     * the even digit. Java's Math.round would turn 0.25 into 0.3; Python gives 0.2.
+     *
+     * "new BigDecimal(double)" uses the number exactly as the computer stores it. That is
+     * the same thing Python looks at, so the two agree even for numbers like 0.35 that
+     * are stored slightly below what they look like.
+     */
     private static double roundToOneDecimal(double value) {
-        // x10, round to a whole number, then /10. This is the usual Java way.
-        return Math.round(value * 10) / 10.0;
+        return new BigDecimal(value).setScale(1, RoundingMode.HALF_EVEN).doubleValue();
     }
 }

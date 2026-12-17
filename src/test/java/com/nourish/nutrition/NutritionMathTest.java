@@ -24,4 +24,20 @@ class NutritionMathTest {
         assertThat(NutritionMath.served(twoServings))
                 .isEqualTo(new Nutrients(226.0, 14.0, 18.6, 54.0, 0.4, 404.0, 348.0, 0.2, 0.0, 0.4, 0.6));
     }
+
+    /** A food whose only nutrient is calories. */
+    private static ServedItem kcalOnly(int id, double kcal, double servings) {
+        return new ServedItem(id, new Nutrients(kcal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), servings);
+    }
+
+    // Python's round(x, 1) sends an exact half to the EVEN digit; Java's Math.round goes up.
+    // 0.25 is stored exactly, so it is a true tie: Python gives 0.2 (Math.round would give 0.3).
+    // 0.35 is stored as 0.34999999999999997..., just under a half, so both languages give 0.3.
+    // 0.75 is a tie again, and the even neighbour is 0.8.
+    @Test
+    void servedRoundsToOneDecimalLikePython() {
+        assertThat(NutritionMath.served(kcalOnly(1, 0.25, 1.0)).kcal()).isEqualTo(0.2);
+        assertThat(NutritionMath.served(kcalOnly(1, 0.35, 1.0)).kcal()).isEqualTo(0.3);
+        assertThat(NutritionMath.served(kcalOnly(1, 0.75, 1.0)).kcal()).isEqualTo(0.8);
+    }
 }

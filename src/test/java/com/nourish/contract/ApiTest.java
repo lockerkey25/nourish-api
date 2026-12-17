@@ -21,7 +21,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
  *
  * MockMvc is a pretend client: it sends requests straight into the app without opening a port.
  */
-@SpringBootTest(properties = {"nourish.today=2026-12-11", "nourish.mode=mock"})
+@SpringBootTest(properties = {"nourish.today=2026-12-11", "nourish.mode=mock", "nourish.dev-endpoints=true"})
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 public abstract class ApiTest {

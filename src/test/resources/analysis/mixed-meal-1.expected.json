@@ -1,0 +1,198 @@
+{
+ "analysis_id": 1,
+ "meal_id": 1,
+ "resident_id": 1,
+ "source": "gemini",
+ "model": "gemini-test",
+ "overall_percent_eaten": 94,
+ "items": [
+  {
+   "menu_item_id": 7,
+   "name": "Cheese pieces",
+   "food_group": "dairy",
+   "percent_eaten": 85,
+   "confidence": "high",
+   "observation": "obs",
+   "needs_review": false,
+   "served": {
+    "kcal": 113.0,
+    "protein_g": 7.0,
+    "fat_g": 9.3,
+    "cholesterol_mg": 27.0,
+    "iron_mg": 0.2,
+    "calcium_mg": 202.0,
+    "sodium_mg": 174.0,
+    "sugar_g": 0.1,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.2,
+    "vitamin_b12_mcg": 0.3
+   },
+   "consumed": {
+    "kcal": 96.0,
+    "protein_g": 6.0,
+    "fat_g": 7.9,
+    "cholesterol_mg": 22.9,
+    "iron_mg": 0.2,
+    "calcium_mg": 171.7,
+    "sodium_mg": 147.9,
+    "sugar_g": 0.1,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.2,
+    "vitamin_b12_mcg": 0.3
+   }
+  },
+  {
+   "menu_item_id": 6,
+   "name": "Sliced strawberries",
+   "food_group": "fruit",
+   "percent_eaten": null,
+   "confidence": "high",
+   "observation": "Sliced strawberries was not seen on the tray.",
+   "needs_review": true,
+   "served": {
+    "kcal": 24.0,
+    "protein_g": 0.5,
+    "fat_g": 0.2,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.3,
+    "calcium_mg": 9.0,
+    "sodium_mg": 1.0,
+    "sugar_g": 4.9,
+    "vitamin_c_mg": 42.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   },
+   "consumed": {
+    "kcal": 0.0,
+    "protein_g": 0.0,
+    "fat_g": 0.0,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.0,
+    "calcium_mg": 0.0,
+    "sodium_mg": 0.0,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   }
+  },
+  {
+   "menu_item_id": 10,
+   "name": "Whole wheat toast",
+   "food_group": "grain",
+   "percent_eaten": null,
+   "confidence": null,
+   "observation": "",
+   "needs_review": true,
+   "served": {
+    "kcal": 128.0,
+    "protein_g": 5.0,
+    "fat_g": 2.0,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 1.5,
+    "calcium_mg": 30.0,
+    "sodium_mg": 159.0,
+    "sugar_g": 1.5,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   },
+   "consumed": {
+    "kcal": 0.0,
+    "protein_g": 0.0,
+    "fat_g": 0.0,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.0,
+    "calcium_mg": 0.0,
+    "sodium_mg": 0.0,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   }
+  },
+  {
+   "menu_item_id": 5,
+   "name": "Omelette",
+   "food_group": "protein",
+   "percent_eaten": 100,
+   "confidence": "low",
+   "observation": "obs",
+   "needs_review": true,
+   "served": {
+    "kcal": 154.0,
+    "protein_g": 11.0,
+    "fat_g": 11.5,
+    "cholesterol_mg": 380.0,
+    "iron_mg": 1.3,
+    "calcium_mg": 50.0,
+    "sodium_mg": 200.0,
+    "sugar_g": 1.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 2.2,
+    "vitamin_b12_mcg": 1.1
+   },
+   "consumed": {
+    "kcal": 154.0,
+    "protein_g": 11.0,
+    "fat_g": 11.5,
+    "cholesterol_mg": 380.0,
+    "iron_mg": 1.3,
+    "calcium_mg": 50.0,
+    "sodium_mg": 200.0,
+    "sugar_g": 1.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 2.2,
+    "vitamin_b12_mcg": 1.1
+   }
+  }
+ ],
+ "totals_consumed": {
+  "kcal": 250.0,
+  "protein_g": 17.0,
+  "fat_g": 19.4,
+  "cholesterol_mg": 402.9,
+  "iron_mg": 1.5,
+  "calcium_mg": 221.7,
+  "sodium_mg": 347.9,
+  "sugar_g": 1.1,
+  "vitamin_c_mg": 0.0,
+  "vitamin_d_mcg": 2.4,
+  "vitamin_b12_mcg": 1.4
+ },
+ "totals_served": {
+  "kcal": 419.0,
+  "protein_g": 23.5,
+  "fat_g": 23.0,
+  "cholesterol_mg": 407.0,
+  "iron_mg": 3.3,
+  "calcium_mg": 291.0,
+  "sodium_mg": 534.0,
+  "sugar_g": 7.5,
+  "vitamin_c_mg": 42.0,
+  "vitamin_d_mcg": 2.4,
+  "vitamin_b12_mcg": 1.4
+ },
+ "diet_alerts": [
+  {
+   "severity": "medium",
+   "kind": "low_sodium",
+   "menu_item_id": null,
+   "message": "Unlisted high-sodium item on tray ('salt packet'); resident is low-sodium."
+  }
+ ],
+ "review_reasons": [
+  "Sliced strawberries is on the menu but wasn't seen in the photo. Set it if it was served.",
+  "No estimate returned for Whole wheat toast.",
+  "Items not on the menu were seen: salt packet (~5% eaten). They aren't counted in the nutrient totals."
+ ],
+ "extra_items": [
+  {
+   "name": "salt packet",
+   "food_group": "other",
+   "percent_eaten": 5,
+   "confidence": "medium"
+  }
+ ],
+ "notes": "n"
+}

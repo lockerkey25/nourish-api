@@ -1,0 +1,65 @@
+{
+ "meal_id": 1,
+ "answer": {
+  "before_inventory": "inv",
+  "same_tray": true,
+  "before_quality": "ok",
+  "after_quality": "ok",
+  "items": [
+   {
+    "menu_item_id": 7,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 87,
+    "confidence": "high",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 7,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 10,
+    "confidence": "high",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 6,
+    "visible_in_before": false,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 0,
+    "confidence": "high",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 5,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 100,
+    "confidence": "low",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 99,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 40,
+    "confidence": "high",
+    "observation": "obs"
+   }
+  ],
+  "extra_items": [
+   {
+    "name": "salt packet",
+    "food_group": "other",
+    "percent_eaten": 3,
+    "confidence": "medium"
+   }
+  ],
+  "notes": "n"
+ }
+}

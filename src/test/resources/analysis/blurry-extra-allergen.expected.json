@@ -1,0 +1,177 @@
+{
+ "analysis_id": 1,
+ "meal_id": 4,
+ "resident_id": 2,
+ "source": "gemini",
+ "model": "gemini-test",
+ "overall_percent_eaten": 47,
+ "items": [
+  {
+   "menu_item_id": 17,
+   "name": "Vanilla yogurt",
+   "food_group": "dairy",
+   "percent_eaten": 100,
+   "confidence": "medium",
+   "observation": "obs",
+   "needs_review": false,
+   "served": {
+    "kcal": 147.0,
+    "protein_g": 5.9,
+    "fat_g": 3.5,
+    "cholesterol_mg": 14.0,
+    "iron_mg": 0.1,
+    "calcium_mg": 209.0,
+    "sodium_mg": 81.0,
+    "sugar_g": 22.0,
+    "vitamin_c_mg": 1.0,
+    "vitamin_d_mcg": 0.1,
+    "vitamin_b12_mcg": 0.9
+   },
+   "consumed": {
+    "kcal": 147.0,
+    "protein_g": 5.9,
+    "fat_g": 3.5,
+    "cholesterol_mg": 14.0,
+    "iron_mg": 0.1,
+    "calcium_mg": 209.0,
+    "sodium_mg": 81.0,
+    "sugar_g": 22.0,
+    "vitamin_c_mg": 1.0,
+    "vitamin_d_mcg": 0.1,
+    "vitamin_b12_mcg": 0.9
+   }
+  },
+  {
+   "menu_item_id": 11,
+   "name": "Oatmeal",
+   "food_group": "grain",
+   "percent_eaten": 0,
+   "confidence": "high",
+   "observation": "obs",
+   "needs_review": false,
+   "served": {
+    "kcal": 166.0,
+    "protein_g": 5.9,
+    "fat_g": 3.6,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 2.1,
+    "calcium_mg": 21.0,
+    "sodium_mg": 49.0,
+    "sugar_g": 0.6,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   },
+   "consumed": {
+    "kcal": 0.0,
+    "protein_g": 0.0,
+    "fat_g": 0.0,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.0,
+    "calcium_mg": 0.0,
+    "sodium_mg": 0.0,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   }
+  },
+  {
+   "menu_item_id": 4,
+   "name": "Scrambled eggs",
+   "food_group": "protein",
+   "percent_eaten": null,
+   "confidence": null,
+   "observation": "",
+   "needs_review": true,
+   "served": {
+    "kcal": 148.0,
+    "protein_g": 10.0,
+    "fat_g": 11.0,
+    "cholesterol_mg": 372.0,
+    "iron_mg": 1.2,
+    "calcium_mg": 43.0,
+    "sodium_mg": 180.0,
+    "sugar_g": 1.2,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 2.2,
+    "vitamin_b12_mcg": 1.1
+   },
+   "consumed": {
+    "kcal": 0.0,
+    "protein_g": 0.0,
+    "fat_g": 0.0,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.0,
+    "calcium_mg": 0.0,
+    "sodium_mg": 0.0,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   }
+  }
+ ],
+ "totals_consumed": {
+  "kcal": 147.0,
+  "protein_g": 5.9,
+  "fat_g": 3.5,
+  "cholesterol_mg": 14.0,
+  "iron_mg": 0.1,
+  "calcium_mg": 209.0,
+  "sodium_mg": 81.0,
+  "sugar_g": 22.0,
+  "vitamin_c_mg": 1.0,
+  "vitamin_d_mcg": 0.1,
+  "vitamin_b12_mcg": 0.9
+ },
+ "totals_served": {
+  "kcal": 461.0,
+  "protein_g": 21.8,
+  "fat_g": 18.1,
+  "cholesterol_mg": 386.0,
+  "iron_mg": 3.4,
+  "calcium_mg": 273.0,
+  "sodium_mg": 310.0,
+  "sugar_g": 23.8,
+  "vitamin_c_mg": 1.0,
+  "vitamin_d_mcg": 2.3,
+  "vitamin_b12_mcg": 2.0
+ },
+ "diet_alerts": [
+  {
+   "severity": "high",
+   "kind": "allergy",
+   "menu_item_id": null,
+   "message": "Unlisted item on tray ('tuna sandwich') may contain fish; resident is allergic."
+  },
+  {
+   "severity": "medium",
+   "kind": "unexpected_item",
+   "menu_item_id": null,
+   "message": "Unlisted item on tray: 'ketchup'. Please verify it is allowed."
+  }
+ ],
+ "review_reasons": [
+  "Before and after photos may not show the same tray.",
+  "Before photo quality: blurry.",
+  "After photo quality: too dark.",
+  "No estimate returned for Scrambled eggs.",
+  "Items not on the menu were seen: tuna sandwich (~45% eaten), ketchup (~10% eaten). They aren't counted in the nutrient totals."
+ ],
+ "extra_items": [
+  {
+   "name": "tuna sandwich",
+   "food_group": "protein",
+   "percent_eaten": 45,
+   "confidence": "high"
+  },
+  {
+   "name": "ketchup",
+   "food_group": "other",
+   "percent_eaten": 10,
+   "confidence": "low"
+  }
+ ],
+ "notes": "n"
+}

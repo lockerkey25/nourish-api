@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 /**
@@ -61,6 +62,14 @@ class ApiExceptionHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     ResponseEntity<Map<String, Object>> wrongType(MethodArgumentTypeMismatchException e) {
         return unprocessable(List.of(problem(e.getName(), "Input should be a valid " + e.getRequiredType().getSimpleName(), "type_error")));
+    }
+
+    // A photo route called with no file upload at all (not even an empty form). Spring says "not a
+    // multipart request". FastAPI said the photo fields were required, which is a 422.
+    // MaxUploadSizeExceededException is a kind of MultipartException; the more specific handler below wins for it.
+    @ExceptionHandler(MultipartException.class)
+    ResponseEntity<Map<String, Object>> notMultipart(MultipartException e) {
+        return unprocessable(List.of(problem("body", "Field required", "missing")));
     }
 
     // A photo bigger than the multipart limit. Python reported this as an invalid image.

@@ -10,7 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.RequestBuilder;
 
 /**
  * Base class for tests that call a route and compare the answer with the recording.
@@ -33,11 +33,21 @@ public abstract class ApiTest {
      * Sends the request, then checks the answer against the recording with that number.
      * For example check(8, get("/api/meals/1")) compares with contract/responses/08-meal-1.json.
      */
-    protected void check(int recording, MockHttpServletRequestBuilder request) throws Exception {
+    protected void check(int recording, RequestBuilder request) throws Exception {
         var expected = Contract.load(recording);
         var result = mvc.perform(request).andReturn().getResponse();
         List<String> problems = Contract.differences(
                 expected, result.getStatus(), result.getContentAsString(StandardCharsets.UTF_8));
+
+        assertThat(problems).as(expected.file()).isEmpty();
+    }
+
+    /** Like check(), but ignores some top-level fields, for example "analysis_id" (see Contract.differencesIgnoring). */
+    protected void checkIgnoring(int recording, RequestBuilder request, String... fields) throws Exception {
+        var expected = Contract.load(recording);
+        var result = mvc.perform(request).andReturn().getResponse();
+        List<String> problems = Contract.differencesIgnoring(
+                expected, result.getStatus(), result.getContentAsString(StandardCharsets.UTF_8), java.util.Set.of(fields));
 
         assertThat(problems).as(expected.file()).isEmpty();
     }

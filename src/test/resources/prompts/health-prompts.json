@@ -1,0 +1,17 @@
+{
+ "1": {
+  "profile": "Name: Mr. Okafor\nSex: male\nAge group: 71+ (DOB 1948-03-14)\nHeight: 175.0 cm\nConditions: hypertension, type 2 diabetes\nMedications: Metformin 1000mg, Lisinopril 10mg",
+  "nutrients": "- Calories: avg 1460.0 (target min 2000)\n- Protein: avg 89.6 (target min 82)\n- Fat: avg 46.1 (target no target)\n- Cholesterol: avg 501.5 (target max 300)\n- Sodium: avg 2553.5 (target max 1500)\n- Iron: avg 9.7 (target 8–45)\n- Calcium: avg 839.3 (target 1200–2000)\n- Sugar: avg 64.3 (target max 50)\n- Vitamin C: avg 69.94 (target 90–2000)\n- Vitamin D: avg 6.15 (target 20–100)\n- Vitamin B12: avg 487.09 (target min 2)",
+  "signals": "Days fully logged: 28 of 30\nMeals under 25% eaten: 0\nWeight trend: 82.0 kg → 81.7 kg (-0.3 kg over period)"
+ },
+ "2": {
+  "profile": "Name: Mrs. Lindqvist\nSex: female\nAge group: 71+ (DOB 1952-07-22)\nHeight: 162.0 cm\nConditions: osteoporosis, mild dementia\nMedications: Alendronate 70mg (weekly), Donepezil 5mg",
+  "nutrients": "- Calories: avg 794.6 (target min 1600)\n- Protein: avg 42.2 (target min 56)\n- Fat: avg 30.4 (target no target)\n- Cholesterol: avg 238.2 (target max 300)\n- Sodium: avg 1623.7 (target max 2300)\n- Iron: avg 6.4 (target 8–45)\n- Calcium: avg 190.2 (target 1200–2000)\n- Sugar: avg 20.8 (target max 50)\n- Vitamin C: avg 24.52 (target 75–2000)\n- Vitamin D: avg 17.23 (target 20–100)\n- Vitamin B12: avg 2.6 (target min 2)",
+  "signals": "Days fully logged: 29 of 30\nMeals under 25% eaten: 11\nWeight trend: 58.2 kg → 55.7 kg (-2.5 kg over period)"
+ },
+ "3": {
+  "profile": "Name: Mr. Tanaka\nSex: male\nAge group: 71+ (DOB 1944-11-05)\nHeight: 168.0 cm\nConditions: dysphagia, chronic kidney disease stage 3\nMedications: Furosemide 40mg, Aspirin 81mg",
+  "nutrients": "- Calories: avg 980.8 (target min 2000)\n- Protein: avg 47.0 (target 41–54)\n- Fat: avg 12.3 (target no target)\n- Cholesterol: avg 49.5 (target max 300)\n- Sodium: avg 310.3 (target max 2300)\n- Iron: avg 10.8 (target 8–45)\n- Calcium: avg 361.0 (target 1200–2000)\n- Sugar: avg 69.1 (target max 50)\n- Vitamin C: avg 55.17 (target 90–2000)\n- Vitamin D: avg 22.56 (target 20–100)\n- Vitamin B12: avg 1.07 (target min 2)",
+  "signals": "Days fully logged: 29 of 30\nMeals under 25% eaten: 0\nWeight trend: 67.7 kg → 67.9 kg (+0.2 kg over period)"
+ }
+}

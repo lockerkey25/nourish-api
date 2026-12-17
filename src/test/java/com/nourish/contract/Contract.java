@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -62,6 +63,22 @@ public final class Contract {
         }
         compare("$", expected.body(), parse(actualBody), problems);
         return problems;
+    }
+
+    /**
+     * Like differences(), but leaves out some top-level fields on both sides.
+     * For a field the test cannot control, such as an id that comes from a counter shared by all tests.
+     */
+    public static List<String> differencesIgnoring(Recorded expected, int actualStatus, String actualBody, Set<String> fields) {
+        JsonNode expectedBody = expected.body().deepCopy();
+        JsonNode actual = parse(actualBody).deepCopy();
+        if (expectedBody instanceof tools.jackson.databind.node.ObjectNode object) {
+            object.remove(fields);
+        }
+        if (actual instanceof tools.jackson.databind.node.ObjectNode object) {
+            object.remove(fields);
+        }
+        return differences(new Recorded(expected.file(), expected.status(), expectedBody), actualStatus, actual.toString());
     }
 
     private static void compare(String path, JsonNode expected, JsonNode actual, List<String> problems) {

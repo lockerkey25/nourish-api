@@ -1,8 +1,10 @@
 package com.nourish.baselines;
 
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Daily nutrient targets for older adults, ported from legacy-python/app/baselines.py.
@@ -48,6 +50,34 @@ public final class Baselines {
             }
         }
         return false;
+    }
+
+    /**
+     * The daily target for each nutrient, keyed by the same names the API uses
+     * ("kcal", "protein_g", ...).
+     *
+     * @param weightKg the latest weight, or null if none is recorded. Protein is worked out
+     *                 per kilogram, so with no weight (or 0) it assumes 65 kg.
+     * @param today    passed in so tests are not affected by the real date
+     */
+    public static Map<String, Target> targets(ResidentProfile resident, Double weightKg, LocalDate today) {
+        boolean female = resident.sex().equals("female");
+        String group = ageGroup(resident.dob(), today);
+        double w = (weightKg == null || weightKg == 0) ? 65.0 : weightKg;
+
+        // LinkedHashMap keeps the order we add things in. Python's dict does too.
+        Map<String, Target> t = new LinkedHashMap<>();
+        t.put("kcal",            new Target(female ? 1600.0 : 2000.0, null)); // sedentary estimate
+        t.put("protein_g",       new Target(w * 1.0, null));                  // about 1 g per kg for older adults
+        t.put("calcium_mg",      new Target(female || group.equals("71+") ? 1200.0 : 1000.0, 2000.0));
+        t.put("vitamin_d_mcg",   new Target(group.equals("71+") ? 20.0 : 15.0, 100.0));
+        t.put("vitamin_b12_mcg", new Target(2.4, null));
+        t.put("iron_mg",         new Target(8.0, 45.0));
+        t.put("vitamin_c_mg",    new Target(female ? 75.0 : 90.0, 2000.0));
+        t.put("sodium_mg",       new Target(null, 2300.0));
+        t.put("cholesterol_mg",  new Target(null, 300.0));
+        t.put("sugar_g",         new Target(null, 50.0));                     // rough cap, an estimate
+        return t;
     }
 
     /**

@@ -42,6 +42,21 @@ public class MealRepository {
         return ids.stream().map(id -> find(id).orElseThrow()).toList();
     }
 
+    /** Meals of one type on one day that are served but not confirmed, in room order. */
+    public List<UnloggedMeal> unlogged(String mealType, LocalDate date) {
+        return jdbc.sql("""
+                        SELECT r.id AS resident_id, r.name, r.room, m.id AS meal_id, m.meal_type, m.meal_date
+                        FROM meals m JOIN residents r ON r.id = m.resident_id
+                        WHERE m.meal_type = ? AND m.meal_date = ? AND m.status = 'served'
+                        ORDER BY r.room COLLATE "C"
+                        """)
+                .param(mealType).param(date)
+                .query((rs, row) -> new UnloggedMeal(
+                        rs.getInt("resident_id"), rs.getString("name"), rs.getString("room"),
+                        rs.getInt("meal_id"), rs.getString("meal_type"), rs.getObject("meal_date", LocalDate.class)))
+                .list();
+    }
+
     private List<MenuItem> itemsOf(int mealId) {
         return jdbc.sql("""
                         SELECT mi.*, m.servings

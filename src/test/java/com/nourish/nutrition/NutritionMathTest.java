@@ -12,6 +12,11 @@ import org.junit.jupiter.api.Test;
  */
 class NutritionMathTest {
 
+    // Cheese pieces, copied from contract/responses/08-meal-1.json (1 serving).
+    // Field order: kcal, protein, fat, cholesterol, iron, calcium, sodium, sugar, vitC, vitD, vitB12
+    private static final ServedItem CHEESE = new ServedItem(7,
+            new Nutrients(113, 7.0, 9.3, 27.0, 0.2, 202.0, 174.0, 0.1, 0.0, 0.2, 0.3), 1.0);
+
     // ---- served ----
 
     @Test
@@ -39,5 +44,26 @@ class NutritionMathTest {
         assertThat(NutritionMath.served(kcalOnly(1, 0.25, 1.0)).kcal()).isEqualTo(0.2);
         assertThat(NutritionMath.served(kcalOnly(1, 0.35, 1.0)).kcal()).isEqualTo(0.3);
         assertThat(NutritionMath.served(kcalOnly(1, 0.75, 1.0)).kcal()).isEqualTo(0.8);
+    }
+
+    // ---- consumed ----
+
+    @Test
+    void consumedIsServedTimesPercentEaten() {
+        // 2 servings of 113 kcal, half eaten = 113
+        assertThat(NutritionMath.consumed(kcalOnly(1, 113, 2.0), 50).kcal()).isEqualTo(113.0);
+        // 1.5 servings of 100 kcal, 33% eaten = 49.5
+        assertThat(NutritionMath.consumed(kcalOnly(1, 100, 1.5), 33).kcal()).isEqualTo(49.5);
+    }
+
+    @Test
+    void consumedIsZeroWhenThereIsNoPercent() {
+        // null means "not assessed", which is different from 0% (ate none of it)
+        assertThat(NutritionMath.consumed(CHEESE, null)).isEqualTo(Nutrients.ZERO);
+    }
+
+    @Test
+    void consumedAtZeroPercentIsZero() {
+        assertThat(NutritionMath.consumed(CHEESE, 0)).isEqualTo(Nutrients.ZERO);
     }
 }

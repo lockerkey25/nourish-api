@@ -7,7 +7,8 @@ import java.math.RoundingMode;
  * Nutrient maths, ported from legacy-python/app/nutrition.py.
  *
  * "Deterministic" means the same input always gives the same answer. There is no AI here:
- *     served = nutrients in one serving x number of servings
+ *     served   = nutrients in one serving x number of servings
+ *     consumed = served x percent eaten
  *
  * Like DietRules, this has no Spring and no database. Numbers go in, numbers come out.
  */
@@ -21,6 +22,28 @@ public final class NutritionMath {
         double[] result = new double[Nutrients.COUNT];
         for (int i = 0; i < Nutrients.COUNT; i++) {
             result[i] = roundToOneDecimal(perServing[i] * item.servings());
+        }
+        return Nutrients.fromArray(result);
+    }
+
+    /**
+     * What the resident actually ate: per-serving values x servings x percent eaten.
+     *
+     * percentEaten is Integer (a capital I), not int, so it can be null.
+     * null means "nobody assessed this food", which is not the same as 0 ("ate none of it").
+     * An unassessed food counts as nothing eaten, so the answer is all zeros.
+     */
+    public static Nutrients consumed(ServedItem item, Integer percentEaten) {
+        if (percentEaten == null) {
+            return Nutrients.ZERO;
+        }
+        // Same order of operations as Python: (servings x percent) / 100.
+        // A different order can change the last digit of a decimal number.
+        double share = item.servings() * percentEaten / 100;
+        double[] perServing = item.perServing().toArray();
+        double[] result = new double[Nutrients.COUNT];
+        for (int i = 0; i < Nutrients.COUNT; i++) {
+            result[i] = roundToOneDecimal(perServing[i] * share);
         }
         return Nutrients.fromArray(result);
     }

@@ -91,4 +91,17 @@ class NutritionMathTest {
     void totalOfNothingIsZero() {
         assertThat(NutritionMath.total(List.of())).isEqualTo(Nutrients.ZERO);
     }
+
+    // Since Python 3.12, sum() adds floats with error compensation. A plain Java loop
+    // gets 180.0 here, and Python gets 179.9, because the true total is 179.95 and the
+    // two ways of adding land on different sides of it. The contract was recorded with
+    // Python 3.13, so Java has to add the same way.
+    @Test
+    void totalAddsFloatsTheWayPythonSumDoes() {
+        var parts = List.of(23.04, 41.4, 43.49, 39.0, 31.15, 1.87).stream()
+                .map(kcal -> new Nutrients(kcal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+                .toList();
+
+        assertThat(NutritionMath.total(parts).kcal()).isEqualTo(179.9);
+    }
 }

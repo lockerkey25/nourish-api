@@ -52,16 +52,44 @@ public final class NutritionMath {
     /** Adds up a list of nutrient amounts, one nutrient at a time. Each total is rounded to 1 decimal. */
     public static Nutrients total(List<Nutrients> parts) {
         double[] result = new double[Nutrients.COUNT];
-        for (Nutrients part : parts) {
-            double[] values = part.toArray();
-            for (int i = 0; i < Nutrients.COUNT; i++) {
-                result[i] += values[i];
-            }
-        }
         for (int i = 0; i < Nutrients.COUNT; i++) {
-            result[i] = roundToOneDecimal(result[i]);
+            // Collect nutrient number i from every part, e.g. all the kcal values.
+            double[] column = new double[parts.size()];
+            for (int p = 0; p < parts.size(); p++) {
+                column[p] = parts.get(p).toArray()[i];
+            }
+            result[i] = roundToOneDecimal(pythonSum(column));
         }
         return Nutrients.fromArray(result);
+    }
+
+    /**
+     * Adds numbers exactly the way Python 3.12+ does in sum().
+     *
+     * Decimals like 0.1 cannot be stored exactly, so every addition drops a tiny error.
+     * Python now keeps a running "error so far" and adds it back at the end.
+     * This is the Neumaier variant of Kahan summation, copied from CPython's sum().
+     *
+     * Do not simplify this to a plain loop: a test shows a tray where that changes
+     * the answer from 179.9 to 180.0.
+     */
+    private static double pythonSum(double[] values) {
+        double sum = 0.0;
+        double error = 0.0; // what the additions lost so far
+        for (double x : values) {
+            double t = sum + x;
+            if (Math.abs(sum) >= Math.abs(x)) {
+                error += (sum - t) + x; // x was the smaller one; its low digits may be lost
+            } else {
+                error += (x - t) + sum; // sum was the smaller one
+            }
+            sum = t;
+        }
+        // Add the lost amount back (unless it is zero or not a real number)
+        if (error != 0 && Double.isFinite(error)) {
+            sum += error;
+        }
+        return sum;
     }
 
     /**

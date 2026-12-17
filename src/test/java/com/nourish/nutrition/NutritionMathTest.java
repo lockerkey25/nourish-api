@@ -2,6 +2,7 @@ package com.nourish.nutrition;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -16,6 +17,14 @@ class NutritionMathTest {
     // Field order: kcal, protein, fat, cholesterol, iron, calcium, sodium, sugar, vitC, vitD, vitB12
     private static final ServedItem CHEESE = new ServedItem(7,
             new Nutrients(113, 7.0, 9.3, 27.0, 0.2, 202.0, 174.0, 0.1, 0.0, 0.2, 0.3), 1.0);
+
+    private static final ServedItem STRAWBERRIES = new ServedItem(6,
+            new Nutrients(24, 0.5, 0.2, 0.0, 0.3, 9.0, 1.0, 4.9, 42.0, 0.0, 0.0), 1.0);
+    private static final ServedItem TOAST = new ServedItem(10,
+            new Nutrients(128, 5.0, 2.0, 0.0, 1.5, 30.0, 159.0, 1.5, 0.0, 0.0, 0.0), 1.0);
+    private static final ServedItem OMELETTE = new ServedItem(5,
+            new Nutrients(154, 11.0, 11.5, 380.0, 1.3, 50.0, 200.0, 1.0, 0.0, 2.2, 1.1), 1.0);
+    private static final List<ServedItem> MEAL_1 = List.of(CHEESE, STRAWBERRIES, TOAST, OMELETTE);
 
     // ---- served ----
 
@@ -65,5 +74,21 @@ class NutritionMathTest {
     @Test
     void consumedAtZeroPercentIsZero() {
         assertThat(NutritionMath.consumed(CHEESE, 0)).isEqualTo(Nutrients.ZERO);
+    }
+
+    // ---- total ----
+
+    @Test
+    void totalAddsEachNutrientAcrossTheTray() {
+        var served = MEAL_1.stream().map(NutritionMath::served).toList();
+
+        // Worked out by running the Python code on the same four foods
+        assertThat(NutritionMath.total(served))
+                .isEqualTo(new Nutrients(419.0, 23.5, 23.0, 407.0, 3.3, 291.0, 534.0, 7.5, 42.0, 2.4, 1.4));
+    }
+
+    @Test
+    void totalOfNothingIsZero() {
+        assertThat(NutritionMath.total(List.of())).isEqualTo(Nutrients.ZERO);
     }
 }

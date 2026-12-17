@@ -2,6 +2,7 @@ package com.nourish.nutrition;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.List;
 
 /**
  * Nutrient maths, ported from legacy-python/app/nutrition.py.
@@ -44,6 +45,21 @@ public final class NutritionMath {
         double[] result = new double[Nutrients.COUNT];
         for (int i = 0; i < Nutrients.COUNT; i++) {
             result[i] = roundToOneDecimal(perServing[i] * share);
+        }
+        return Nutrients.fromArray(result);
+    }
+
+    /** Adds up a list of nutrient amounts, one nutrient at a time. Each total is rounded to 1 decimal. */
+    public static Nutrients total(List<Nutrients> parts) {
+        double[] result = new double[Nutrients.COUNT];
+        for (Nutrients part : parts) {
+            double[] values = part.toArray();
+            for (int i = 0; i < Nutrients.COUNT; i++) {
+                result[i] += values[i];
+            }
+        }
+        for (int i = 0; i < Nutrients.COUNT; i++) {
+            result[i] = roundToOneDecimal(result[i]);
         }
         return Nutrients.fromArray(result);
     }

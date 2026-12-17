@@ -2,6 +2,7 @@ package com.nourish.web;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -66,6 +67,14 @@ class ApiExceptionHandler {
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     ResponseEntity<Map<String, Object>> tooLarge(MaxUploadSizeExceededException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("detail", "invalid image: image larger than 10 MB"));
+    }
+
+    // The database refused a row, for example a supplement id that does not exist (foreign key).
+    // Python let this crash with a 500. The request is at fault, so 422 is more honest.
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ResponseEntity<Map<String, Object>> badReference(DataIntegrityViolationException e) {
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
+                .body(Map.of("detail", "a referenced item does not exist, or a value is out of range"));
     }
 
     private static Map<String, Object> problem(String where, String message, String type) {

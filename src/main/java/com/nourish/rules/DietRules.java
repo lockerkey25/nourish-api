@@ -21,7 +21,8 @@ public final class DietRules {
     private static final Map<String, Integer> TEXTURE_LEVEL =
             Map.of("regular", 0, "soft", 1, "minced", 2, "pureed", 3);
 
-    private static final int LOW_SODIUM_ITEM_LIMIT_MG = 600;
+    /** A low-sodium resident should not get more than this much sodium in one item. */
+    public static final int LOW_SODIUM_ITEM_LIMIT_MG = 600;
 
     // Keywords used to match free-text unlisted items against resident allergies.
     private static final Map<String, List<String>> ALLERGEN_KEYWORDS = Map.of(
@@ -35,6 +36,14 @@ public final class DietRules {
             List.of("salt", "soy sauce", "chips", "pickle", "ketchup");
 
     private DietRules() {} // only static methods, so nobody needs to create one
+
+    /**
+     * How modified a texture is: regular 0, soft 1, minced 2, pureed 3.
+     * Throws if the texture is not one of these four, as Python's dict lookup did.
+     */
+    public static int textureLevel(String texture) {
+        return TEXTURE_LEVEL.get(texture);
+    }
 
     public static List<DietAlert> checkTray(Resident resident, List<MenuItem> items, List<String> unexpected) {
         List<DietAlert> alerts = new ArrayList<>();

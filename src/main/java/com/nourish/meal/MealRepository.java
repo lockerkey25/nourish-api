@@ -82,6 +82,35 @@ public class MealRepository {
         }
     }
 
+    /** Staff have confirmed the intake of this meal. */
+    public void markConfirmed(int mealId) {
+        jdbc.sql("UPDATE meals SET status = 'confirmed' WHERE id = ?").param(mealId).update();
+    }
+
+    /**
+     * Saves the confirmed intake of a meal, replacing any earlier one.
+     * aiPercent is what the AI estimated (null if there was no analysis or it skipped the item),
+     * kept next to the staff number so the audit trail shows what was changed.
+     */
+    public void replaceIntake(int mealId, java.util.Map<Integer, Integer> percentByItem,
+            java.util.Map<Integer, Integer> aiPercentByItem, Integer analysisId) {
+        jdbc.sql("DELETE FROM intake_records WHERE meal_id = ?").param(mealId).update();
+        percentByItem.forEach((menuItemId, percent) ->
+                jdbc.sql("""
+                                INSERT INTO intake_records (meal_id, menu_item_id, percent_eaten, ai_percent, analysis_id)
+                                VALUES (?, ?, ?, ?, ?)
+                                """)
+                        .param(mealId).param(menuItemId).param(percent)
+                        .param(nullableInt(aiPercentByItem.get(menuItemId)))
+                        .param(nullableInt(analysisId)).update());
+    }
+
+    // JdbcClient cannot guess the type of a null. SqlParameterValue says "this is an INTEGER, maybe null".
+    // (JdbcClient has no param(value, type) method, and Java quietly picks param(int index, Object value) instead.)
+    private static org.springframework.jdbc.core.SqlParameterValue nullableInt(Integer value) {
+        return new org.springframework.jdbc.core.SqlParameterValue(java.sql.Types.INTEGER, value);
+    }
+
     /** Every food on the menu, ordered by food group then name. */
     public List<MenuItem> menu() {
         return jdbc.sql("SELECT * FROM menu_items ORDER BY food_group COLLATE \"C\", name COLLATE \"C\"")

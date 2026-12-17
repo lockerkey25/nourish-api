@@ -1,0 +1,39 @@
+# Runs the API and a PostgreSQL database together, for local use and for trying the image.
+#
+#   docker compose up --build        start everything (API on http://localhost:8000)
+#   docker compose down -v           stop, and delete the database
+#
+# The API runs in mock mode (fake AI answers) unless GEMINI_API_KEY is set in your shell.
+# The password below is for this throwaway local database only. Never reuse it anywhere real.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nourish
+      POSTGRES_USER: nourish
+      POSTGRES_PASSWORD: nourish-local-only
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nourish -d nourish"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy   # wait until the database accepts connections
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/nourish
+      DATABASE_USERNAME: nourish
+      DATABASE_PASSWORD: nourish-local-only
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Leave the reset routes off. They erase data and have no login.
+      NOURISH_DEV_ENDPOINTS: "false"
+
+volumes:
+  db-data:

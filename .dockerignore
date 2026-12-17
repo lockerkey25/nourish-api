@@ -1,0 +1,14 @@
+# Keep the build context small and keep secrets and history out of the image.
+.git
+.github
+target
+legacy-python
+contract
+.idea
+.vscode
+*.iml
+.DS_Store
+.env
+.env.*
+Dockerfile
+docker-compose.yml

@@ -2,7 +2,9 @@ package com.nourish.nutrition;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -103,5 +105,38 @@ class NutritionMathTest {
                 .toList();
 
         assertThat(NutritionMath.total(parts).kcal()).isEqualTo(179.9);
+    }
+
+    // ---- overallPercent ----
+
+    // The real confirmation recorded in contract/responses/34-confirm.json:
+    // 100%, 50%, 25%, 0% of meal 1's four foods gave an overall of 37.
+    @Test
+    void overallPercentMatchesTheRecordedConfirmation() {
+        var percents = Map.of(7, 100, 6, 50, 10, 25, 5, 0);
+
+        assertThat(NutritionMath.overallPercent(MEAL_1, percents)).isEqualTo(37);
+    }
+
+    @Test
+    void overallPercentIgnoresFoodsThatWereNotAssessed() {
+        var items = List.of(kcalOnly(1, 100, 1.0), kcalOnly(2, 300, 1.0));
+        var percents = new HashMap<Integer, Integer>();
+        percents.put(1, 100);
+        percents.put(2, null); // the AI skipped this one
+
+        // Only the 100 kcal food counts, so it is 100%, not 25%.
+        assertThat(NutritionMath.overallPercent(items, percents)).isEqualTo(100);
+    }
+
+    @Test
+    void overallPercentIsNullWhenNothingCanBeWorkedOut() {
+        var items = List.of(kcalOnly(1, 100, 1.0));
+        var notAssessed = new HashMap<Integer, Integer>();
+        notAssessed.put(1, null);
+
+        assertThat(NutritionMath.overallPercent(items, notAssessed)).isNull();          // percent is null
+        assertThat(NutritionMath.overallPercent(items, Map.of())).isNull();             // no entry at all
+        assertThat(NutritionMath.overallPercent(List.of(kcalOnly(1, 0, 1.0)), Map.of(1, 50))).isNull(); // 0 kcal served
     }
 }

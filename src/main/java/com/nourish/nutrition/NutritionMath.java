@@ -3,6 +3,7 @@ package com.nourish.nutrition;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Nutrient maths, ported from legacy-python/app/nutrition.py.
@@ -10,6 +11,7 @@ import java.util.List;
  * "Deterministic" means the same input always gives the same answer. There is no AI here:
  *     served   = nutrients in one serving x number of servings
  *     consumed = served x percent eaten
+ * plus totals over a tray, and the calorie-weighted percent eaten.
  *
  * Like DietRules, this has no Spring and no database. Numbers go in, numbers come out.
  */
@@ -61,6 +63,36 @@ public final class NutritionMath {
             result[i] = roundToOneDecimal(pythonSum(column));
         }
         return Nutrients.fromArray(result);
+    }
+
+    /**
+     * Calorie-weighted percent eaten across the tray, or null if it cannot be worked out.
+     *
+     * Weighting by calories means leaving the broccoli counts for less than leaving the
+     * salmon, which is closer to what matters clinically than a simple average.
+     *
+     * Example: 100 kcal fully eaten and 300 kcal not eaten at all is 25%, not 50%.
+     *
+     * @param percents food id -> percent eaten. A missing id or a null value both mean
+     *                 "not assessed", and that food is left out of the calculation.
+     * @return a whole number 0-100, or null when no assessed food had any calories
+     */
+    public static Integer overallPercent(List<ServedItem> items, Map<Integer, Integer> percents) {
+        double weighted = 0.0;   // calories eaten, scaled by 100 (kcal x percent)
+        double servedKcal = 0.0; // calories on the tray, counting only assessed foods
+        for (ServedItem item : items) {
+            Integer percent = percents.get(item.id());
+            if (percent == null) {
+                continue; // skip to the next food
+            }
+            double kcal = item.perServing().kcal() * item.servings();
+            weighted += kcal * percent;
+            servedKcal += kcal;
+        }
+        if (servedKcal == 0) {
+            return null;
+        }
+        return (int) Math.round(weighted / servedKcal);
     }
 
     /**

@@ -1,7 +1,5 @@
 package com.nourish.nutrition;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.List;
 import java.util.Map;
 
@@ -24,7 +22,7 @@ public final class NutritionMath {
         double[] perServing = item.perServing().toArray();
         double[] result = new double[Nutrients.COUNT];
         for (int i = 0; i < Nutrients.COUNT; i++) {
-            result[i] = roundToOneDecimal(perServing[i] * item.servings());
+            result[i] = PythonMath.round(perServing[i] * item.servings(), 1);
         }
         return Nutrients.fromArray(result);
     }
@@ -46,7 +44,7 @@ public final class NutritionMath {
         double[] perServing = item.perServing().toArray();
         double[] result = new double[Nutrients.COUNT];
         for (int i = 0; i < Nutrients.COUNT; i++) {
-            result[i] = roundToOneDecimal(perServing[i] * share);
+            result[i] = PythonMath.round(perServing[i] * share, 1);
         }
         return Nutrients.fromArray(result);
     }
@@ -60,7 +58,7 @@ public final class NutritionMath {
             for (int p = 0; p < parts.size(); p++) {
                 column[p] = parts.get(p).toArray()[i];
             }
-            result[i] = roundToOneDecimal(pythonSum(column));
+            result[i] = PythonMath.round(PythonMath.sum(column), 1);
         }
         return Nutrients.fromArray(result);
     }
@@ -93,51 +91,6 @@ public final class NutritionMath {
             return null;
         }
         // Same idea as roundToOneDecimal: an exact half goes to the even whole number.
-        return new BigDecimal(weighted / servedKcal).setScale(0, RoundingMode.HALF_EVEN).intValue();
-    }
-
-    /**
-     * Adds numbers exactly the way Python 3.12+ does in sum().
-     *
-     * Decimals like 0.1 cannot be stored exactly, so every addition drops a tiny error.
-     * Python now keeps a running "error so far" and adds it back at the end.
-     * This is the Neumaier variant of Kahan summation, copied from CPython's sum().
-     *
-     * WHEN DOES THIS MATTER? Rarely. total() is only given amounts that served() and
-     * consumed() already rounded to 1 decimal, and for those a plain loop gave the same
-     * answer as Python in 1,000,000 random trays. The two only disagree when the numbers
-     * have 2 or more decimals (see the test). It is kept so that total() gives Python's
-     * answer for any input. If it ever feels like too much code, a plain loop would do
-     * for today's callers.
-     */
-    private static double pythonSum(double[] values) {
-        double sum = 0.0;
-        double error = 0.0; // what the additions lost so far
-        for (double x : values) {
-            double t = sum + x;
-            if (Math.abs(sum) >= Math.abs(x)) {
-                error += (sum - t) + x; // x was the smaller one; its low digits may be lost
-            } else {
-                error += (x - t) + sum; // sum was the smaller one
-            }
-            sum = t;
-        }
-        // Add the lost amount back (unless it is zero or not a real number)
-        if (error != 0 && Double.isFinite(error)) {
-            sum += error;
-        }
-        return sum;
-    }
-
-    /**
-     * Rounds like Python's round(x, 1): to one decimal place, with an exact half going to
-     * the even digit. Java's Math.round would turn 0.25 into 0.3; Python gives 0.2.
-     *
-     * "new BigDecimal(double)" uses the number exactly as the computer stores it. That is
-     * the same thing Python looks at, so the two agree even for numbers like 0.35 that
-     * are stored slightly below what they look like.
-     */
-    private static double roundToOneDecimal(double value) {
-        return new BigDecimal(value).setScale(1, RoundingMode.HALF_EVEN).doubleValue();
+        return PythonMath.roundToInt(weighted / servedKcal);
     }
 }

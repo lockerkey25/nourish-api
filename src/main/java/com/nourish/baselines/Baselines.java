@@ -1,6 +1,8 @@
 package com.nourish.baselines;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Daily nutrient targets for older adults, ported from legacy-python/app/baselines.py.
@@ -26,6 +28,26 @@ public final class Baselines {
         boolean birthdayStillToCome = today.getMonthValue() < dob.getMonthValue()
                 || (today.getMonthValue() == dob.getMonthValue() && today.getDayOfMonth() < dob.getDayOfMonth());
         return today.getYear() - dob.getYear() - (birthdayStillToCome ? 1 : 0);
+    }
+
+    /**
+     * True if any keyword appears in the resident's free-text conditions.
+     *
+     * "String... keywords" means "any number of strings": hasCondition(list, "kidney", "ckd")
+     * and hasCondition(list, "diabet") both work. Inside the method it is an array.
+     *
+     * The conditions are joined into one lowercase text first, then each keyword is searched
+     * for inside it. Keywords must be given in lowercase. A keyword can match inside a longer
+     * word ("ckd" in "backdrop"), exactly as in Python.
+     */
+    public static boolean hasCondition(List<String> conditions, String... keywords) {
+        String text = String.join(" ", conditions).toLowerCase(Locale.ROOT);
+        for (String keyword : keywords) {
+            if (text.contains(keyword)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

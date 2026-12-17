@@ -1,0 +1,98 @@
+{
+  "1": {
+    "size": [
+      64,
+      32
+    ],
+    "quarters": [
+      "red",
+      "green",
+      "blue",
+      "yellow"
+    ]
+  },
+  "2": {
+    "size": [
+      64,
+      32
+    ],
+    "quarters": [
+      "green",
+      "red",
+      "yellow",
+      "blue"
+    ]
+  },
+  "3": {
+    "size": [
+      64,
+      32
+    ],
+    "quarters": [
+      "yellow",
+      "blue",
+      "green",
+      "red"
+    ]
+  },
+  "4": {
+    "size": [
+      64,
+      32
+    ],
+    "quarters": [
+      "blue",
+      "yellow",
+      "red",
+      "green"
+    ]
+  },
+  "5": {
+    "size": [
+      32,
+      64
+    ],
+    "quarters": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ]
+  },
+  "6": {
+    "size": [
+      32,
+      64
+    ],
+    "quarters": [
+      "blue",
+      "red",
+      "yellow",
+      "green"
+    ]
+  },
+  "7": {
+    "size": [
+      32,
+      64
+    ],
+    "quarters": [
+      "yellow",
+      "green",
+      "blue",
+      "red"
+    ]
+  },
+  "8": {
+    "size": [
+      32,
+      64
+    ],
+    "quarters": [
+      "green",
+      "yellow",
+      "red",
+      "blue"
+    ]
+  }
+}

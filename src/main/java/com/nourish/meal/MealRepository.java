@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -65,6 +66,20 @@ public class MealRepository {
                         ORDER BY mi.food_group COLLATE "C", mi.name COLLATE "C"
                         """)
                 .param(mealId).query(this::mapItem).list();
+    }
+
+    /**
+     * Replaces the foods of a meal. Every new food gets 1 serving.
+     * @Transactional: the delete and the inserts succeed or fail together, so a bad menu item id
+     * leaves the old foods in place.
+     */
+    @Transactional
+    public void replaceItems(int mealId, List<Integer> menuItemIds) {
+        jdbc.sql("DELETE FROM meal_items WHERE meal_id = ?").param(mealId).update();
+        for (int menuItemId : menuItemIds) {
+            jdbc.sql("INSERT INTO meal_items (meal_id, menu_item_id) VALUES (?, ?)")
+                    .param(mealId).param(menuItemId).update();
+        }
     }
 
     /** Every food on the menu, ordered by food group then name. */

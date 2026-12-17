@@ -151,6 +151,41 @@ class BaselinesTest {
         assertThat(sodiumFor(List.of("osteoporosis"), List.of("pureed"))).isEqualTo(range(null, 2300.0));
     }
 
+    // ---- targets: kidney disease reverses the protein advice ----
+
+    private static Target proteinFor(List<String> conditions, Double weightKg) {
+        var resident = new ResidentProfile("male", LocalDate.of(1944, 11, 5), conditions, List.of());
+        return Baselines.targets(resident, weightKg, TODAY).get("protein_g");
+    }
+
+    // Normally protein has a minimum. With kidney disease it gets a minimum AND a maximum:
+    // 0.6 to 0.8 g per kg, because too much protein strains weak kidneys.
+    //
+    // 54.32000000000001 is not a typo. 67.9 x 0.8 is not exact in binary, and Python prints the
+    // same long number in contract/responses/18-intake-history-resident-3.json. It must NOT be
+    // rounded, or it would no longer match.
+    @Test
+    void kidneyDiseaseGivesAProteinRangeInsteadOfAMinimum() {
+        var conditions = List.of("dysphagia", "chronic kidney disease stage 3"); // resident 3 in the contract
+
+        assertThat(proteinFor(conditions, 67.9)).isEqualTo(range(40.74, 54.32000000000001));
+    }
+
+    @Test
+    void ckdAbbreviationCountsAsKidneyDisease() {
+        assertThat(proteinFor(List.of("CKD stage 4"), 80.0)).isEqualTo(range(48.0, 64.0));
+    }
+
+    @Test
+    void kidneyProteinRangeAlsoAssumes65KgWithNoWeight() {
+        assertThat(proteinFor(List.of("kidney disease"), null)).isEqualTo(range(39.0, 52.0));
+    }
+
+    @Test
+    void otherConditionsKeepTheProteinMinimum() {
+        assertThat(proteinFor(List.of("diabetes"), 80.0)).isEqualTo(range(80.0, null));
+    }
+
     // ---- age group ----
 
     @Test

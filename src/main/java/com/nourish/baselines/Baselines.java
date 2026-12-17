@@ -84,6 +84,13 @@ public final class Baselines {
                 || hasCondition(resident.conditions(), "hypertension", "heart failure")) {
             t.put("sodium_mg", new Target(null, 1500.0));
         }
+
+        // Kidney disease reverses the usual advice: limit protein, never push it.
+        // These two numbers are deliberately not rounded: 67.9 x 0.8 is 54.32000000000001, and the
+        // recorded Python answer has exactly that.
+        if (hasCondition(resident.conditions(), "kidney", "ckd")) {
+            t.put("protein_g", new Target(w * 0.6, w * 0.8));
+        }
         return t;
     }
 

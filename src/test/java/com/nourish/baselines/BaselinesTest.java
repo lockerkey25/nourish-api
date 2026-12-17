@@ -124,6 +124,33 @@ class BaselinesTest {
         assertThat(Baselines.targets(man, 0.0, TODAY).get("protein_g")).isEqualTo(range(65.0, null));
     }
 
+    // ---- targets: the sodium limit drops from 2300 to 1500 ----
+
+    private static Target sodiumFor(List<String> conditions, List<String> dietFlags) {
+        var resident = new ResidentProfile("male", LocalDate.of(1948, 3, 14), conditions, dietFlags);
+        return Baselines.targets(resident, 80.0, TODAY).get("sodium_mg");
+    }
+
+    @Test
+    void lowSodiumFlagLowersTheSodiumLimit() {
+        assertThat(sodiumFor(List.of(), List.of("low_sodium"))).isEqualTo(range(null, 1500.0));
+    }
+
+    @Test
+    void hypertensionLowersTheSodiumLimit() {
+        assertThat(sodiumFor(List.of("Hypertension"), List.of())).isEqualTo(range(null, 1500.0));
+    }
+
+    @Test
+    void heartFailureLowersTheSodiumLimit() {
+        assertThat(sodiumFor(List.of("Congestive heart failure"), List.of())).isEqualTo(range(null, 1500.0));
+    }
+
+    @Test
+    void otherConditionsLeaveTheSodiumLimitAlone() {
+        assertThat(sodiumFor(List.of("osteoporosis"), List.of("pureed"))).isEqualTo(range(null, 2300.0));
+    }
+
     // ---- age group ----
 
     @Test

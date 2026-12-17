@@ -77,6 +77,13 @@ public final class Baselines {
         t.put("sodium_mg",       new Target(null, 2300.0));
         t.put("cholesterol_mg",  new Target(null, 300.0));
         t.put("sugar_g",         new Target(null, 50.0));                     // rough cap, an estimate
+
+        // A low-sodium diet, or a heart or blood pressure condition, means a lower sodium cap.
+        // "put" with a key that exists replaces the old value.
+        if (resident.dietFlags().contains("low_sodium")
+                || hasCondition(resident.conditions(), "hypertension", "heart failure")) {
+            t.put("sodium_mg", new Target(null, 1500.0));
+        }
         return t;
     }
 

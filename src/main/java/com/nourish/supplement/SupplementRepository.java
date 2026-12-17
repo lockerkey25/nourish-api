@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.Map;
 
 /** Reads supplements and what each resident took. */
 @Repository
@@ -35,5 +37,21 @@ public class SupplementRepository {
                 .query((rs, row) -> new SupplementLog(rs.getInt("id"), rs.getString("name"), rs.getString("nutrient"),
                         rs.getString("unit"), rs.getDouble("amount_per_tablet"), rs.getInt("tablets")))
                 .list();
+    }
+
+    /**
+     * Saves how many tablets of each supplement a resident took on a day. A second save for the
+     * same supplement and day replaces the first. @Transactional makes it all or nothing: if one
+     * supplement id does not exist, none of them are saved.
+     */
+    @Transactional
+    public void saveTablets(int residentId, LocalDate date, Map<Integer, Integer> tabletsBySupplement) {
+        tabletsBySupplement.forEach((supplementId, tablets) ->
+                jdbc.sql("""
+                                INSERT INTO supplement_logs (resident_id, supplement_id, log_date, tablets) VALUES (?, ?, ?, ?)
+                                ON CONFLICT (resident_id, supplement_id, log_date)
+                                DO UPDATE SET tablets = EXCLUDED.tablets, logged_at = now()
+                                """)
+                        .param(residentId).param(supplementId).param(date).param(tablets).update());
     }
 }

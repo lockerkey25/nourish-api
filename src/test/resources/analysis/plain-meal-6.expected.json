@@ -1,0 +1,170 @@
+{
+ "analysis_id": 1,
+ "meal_id": 6,
+ "resident_id": 2,
+ "source": "gemini",
+ "model": "gemini-test",
+ "overall_percent_eaten": 4,
+ "items": [
+  {
+   "menu_item_id": 9,
+   "name": "White rice",
+   "food_group": "grain",
+   "percent_eaten": 0,
+   "confidence": "high",
+   "observation": "obs",
+   "needs_review": false,
+   "served": {
+    "kcal": 112.0,
+    "protein_g": 2.1,
+    "fat_g": 0.2,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 1.2,
+    "calcium_mg": 10.0,
+    "sodium_mg": 1.0,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   },
+   "consumed": {
+    "kcal": 0.0,
+    "protein_g": 0.0,
+    "fat_g": 0.0,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.0,
+    "calcium_mg": 0.0,
+    "sodium_mg": 0.0,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   }
+  },
+  {
+   "menu_item_id": 1,
+   "name": "Baked salmon",
+   "food_group": "protein",
+   "percent_eaten": 5,
+   "confidence": "high",
+   "observation": "obs",
+   "needs_review": false,
+   "served": {
+    "kcal": 175.0,
+    "protein_g": 25.0,
+    "fat_g": 8.1,
+    "cholesterol_mg": 63.0,
+    "iron_mg": 0.4,
+    "calcium_mg": 13.0,
+    "sodium_mg": 52.0,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 14.3,
+    "vitamin_b12_mcg": 3.2
+   },
+   "consumed": {
+    "kcal": 8.8,
+    "protein_g": 1.2,
+    "fat_g": 0.4,
+    "cholesterol_mg": 3.2,
+    "iron_mg": 0.0,
+    "calcium_mg": 0.7,
+    "sodium_mg": 2.6,
+    "sugar_g": 0.0,
+    "vitamin_c_mg": 0.0,
+    "vitamin_d_mcg": 0.7,
+    "vitamin_b12_mcg": 0.2
+   }
+  },
+  {
+   "menu_item_id": 12,
+   "name": "Steamed broccoli",
+   "food_group": "vegetable",
+   "percent_eaten": 15,
+   "confidence": "high",
+   "observation": "obs",
+   "needs_review": false,
+   "served": {
+    "kcal": 27.0,
+    "protein_g": 1.9,
+    "fat_g": 0.3,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.5,
+    "calcium_mg": 47.0,
+    "sodium_mg": 32.0,
+    "sugar_g": 1.7,
+    "vitamin_c_mg": 51.5,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   },
+   "consumed": {
+    "kcal": 4.0,
+    "protein_g": 0.3,
+    "fat_g": 0.0,
+    "cholesterol_mg": 0.0,
+    "iron_mg": 0.1,
+    "calcium_mg": 7.0,
+    "sodium_mg": 4.8,
+    "sugar_g": 0.3,
+    "vitamin_c_mg": 7.7,
+    "vitamin_d_mcg": 0.0,
+    "vitamin_b12_mcg": 0.0
+   }
+  }
+ ],
+ "totals_consumed": {
+  "kcal": 12.8,
+  "protein_g": 1.5,
+  "fat_g": 0.4,
+  "cholesterol_mg": 3.2,
+  "iron_mg": 0.1,
+  "calcium_mg": 7.7,
+  "sodium_mg": 7.4,
+  "sugar_g": 0.3,
+  "vitamin_c_mg": 7.7,
+  "vitamin_d_mcg": 0.7,
+  "vitamin_b12_mcg": 0.2
+ },
+ "totals_served": {
+  "kcal": 314.0,
+  "protein_g": 29.0,
+  "fat_g": 8.6,
+  "cholesterol_mg": 63.0,
+  "iron_mg": 2.1,
+  "calcium_mg": 70.0,
+  "sodium_mg": 85.0,
+  "sugar_g": 1.7,
+  "vitamin_c_mg": 51.5,
+  "vitamin_d_mcg": 14.3,
+  "vitamin_b12_mcg": 3.2
+ },
+ "diet_alerts": [
+  {
+   "severity": "high",
+   "kind": "texture",
+   "menu_item_id": 9,
+   "message": "White rice is regular texture; Mrs. Lindqvist requires soft."
+  },
+  {
+   "severity": "high",
+   "kind": "allergy",
+   "menu_item_id": 1,
+   "message": "Baked salmon contains fish; Mrs. Lindqvist has a documented fish allergy."
+  },
+  {
+   "severity": "high",
+   "kind": "texture",
+   "menu_item_id": 1,
+   "message": "Baked salmon is regular texture; Mrs. Lindqvist requires soft."
+  },
+  {
+   "severity": "high",
+   "kind": "texture",
+   "menu_item_id": 12,
+   "message": "Steamed broccoli is regular texture; Mrs. Lindqvist requires soft."
+  }
+ ],
+ "review_reasons": [],
+ "extra_items": [],
+ "notes": "n"
+}

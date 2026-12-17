@@ -36,4 +36,9 @@ public class ApiException extends RuntimeException {
     public static ApiException badRequest(String detail) {
         return new ApiException(HttpStatus.BAD_REQUEST, detail);
     }
+
+    /** 503: something this app depends on, such as the AI, is not available right now. */
+    public static ApiException unavailable(String detail) {
+        return new ApiException(HttpStatus.SERVICE_UNAVAILABLE, detail);
+    }
 }

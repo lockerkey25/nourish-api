@@ -1,0 +1,53 @@
+{
+ "meal_id": 4,
+ "answer": {
+  "before_inventory": "inv",
+  "same_tray": false,
+  "before_quality": "blurry",
+  "after_quality": "too_dark",
+  "items": [
+   {
+    "menu_item_id": 9,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 62,
+    "confidence": "high",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 11,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": -3,
+    "confidence": "high",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 17,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 102,
+    "confidence": "medium",
+    "observation": "obs"
+   }
+  ],
+  "extra_items": [
+   {
+    "name": "tuna sandwich",
+    "food_group": "protein",
+    "percent_eaten": 47,
+    "confidence": "high"
+   },
+   {
+    "name": "ketchup",
+    "food_group": "other",
+    "percent_eaten": 12,
+    "confidence": "low"
+   }
+  ],
+  "notes": "n"
+ }
+}

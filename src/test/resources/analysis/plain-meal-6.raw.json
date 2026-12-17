@@ -1,0 +1,40 @@
+{
+ "meal_id": 6,
+ "answer": {
+  "before_inventory": "inv",
+  "same_tray": true,
+  "before_quality": "ok",
+  "after_quality": "ok",
+  "items": [
+   {
+    "menu_item_id": 9,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 2,
+    "confidence": "high",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 1,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 7,
+    "confidence": "high",
+    "observation": "obs"
+   },
+   {
+    "menu_item_id": 12,
+    "visible_in_before": true,
+    "before_description": "b",
+    "after_description": "a",
+    "percent_eaten": 13,
+    "confidence": "high",
+    "observation": "obs"
+   }
+  ],
+  "extra_items": [],
+  "notes": "n"
+ }
+}

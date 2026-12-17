@@ -118,6 +118,15 @@ class NutritionMathTest {
         assertThat(NutritionMath.overallPercent(MEAL_1, percents)).isEqualTo(37);
     }
 
+    // Python's round() of an exact half goes to the even number: 36.5 -> 36, but 37.5 -> 38.
+    @Test
+    void overallPercentRoundsHalvesToEven() {
+        var items = List.of(kcalOnly(1, 100, 1.0), kcalOnly(2, 100, 1.0));
+
+        assertThat(NutritionMath.overallPercent(items, Map.of(1, 36, 2, 37))).isEqualTo(36);
+        assertThat(NutritionMath.overallPercent(items, Map.of(1, 37, 2, 38))).isEqualTo(38);
+    }
+
     @Test
     void overallPercentIgnoresFoodsThatWereNotAssessed() {
         var items = List.of(kcalOnly(1, 100, 1.0), kcalOnly(2, 300, 1.0));

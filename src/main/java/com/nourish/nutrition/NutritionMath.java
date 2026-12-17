@@ -92,7 +92,8 @@ public final class NutritionMath {
         if (servedKcal == 0) {
             return null;
         }
-        return (int) Math.round(weighted / servedKcal);
+        // Same idea as roundToOneDecimal: an exact half goes to the even whole number.
+        return new BigDecimal(weighted / servedKcal).setScale(0, RoundingMode.HALF_EVEN).intValue();
     }
 
     /**

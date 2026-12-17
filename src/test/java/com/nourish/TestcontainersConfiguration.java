@@ -7,7 +7,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 @TestConfiguration(proxyBeanMethods = false)
-class TestcontainersConfiguration {
+public class TestcontainersConfiguration {
 
 	// A fixed version, not "latest", so a new Postgres release cannot break the tests overnight.
 	// Azure Database for PostgreSQL can run 16 too.

@@ -1,5 +1,7 @@
 package com.nourish.nutrition;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 /**
  * An amount of each nutrient we track. Ported from the Nutrients model in schemas.py.
  *
@@ -10,6 +12,9 @@ package com.nourish.nutrition;
  *
  * The units are in the names: g = grams, mg = milligrams, mcg = micrograms.
  * "double" is Java's type for a number with a decimal point (like Python's float).
+ *
+ * JSON NAMES: Jackson's snake_case setting turns vitaminCMg into "vitamin_cmg" (it does not split
+ * two capital letters in a row). The app expects "vitamin_c_mg", so those two carry an explicit name.
  *
  * The order of the fields matters. toArray() and fromArray() below must list them
  * in exactly this order, and a test checks that they do.
@@ -23,8 +28,8 @@ public record Nutrients(
         double calciumMg,
         double sodiumMg,
         double sugarG,
-        double vitaminCMg,
-        double vitaminDMcg,
+        @JsonProperty("vitamin_c_mg") double vitaminCMg,
+        @JsonProperty("vitamin_d_mcg") double vitaminDMcg,
         double vitaminB12Mcg) {
 
     // A constant: one shared object that is all zeros. Python's Nutrients() with no

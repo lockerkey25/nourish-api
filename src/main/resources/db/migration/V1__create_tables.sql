@@ -52,7 +52,10 @@ CREATE TABLE meals (
 );
 CREATE INDEX meals_resident_date_idx ON meals (resident_id, meal_date);
 
+-- "id" only records the order the rows were added. SQLite kept that order for free (rowid) and the
+-- 30-day history adds decimals up in that order, where a different order can change the last digit.
 CREATE TABLE meal_items (
+    id           BIGINT GENERATED ALWAYS AS IDENTITY,
     meal_id      INTEGER NOT NULL REFERENCES meals (id),
     menu_item_id INTEGER NOT NULL REFERENCES menu_items (id),
     servings     DOUBLE PRECISION NOT NULL DEFAULT 1.0,

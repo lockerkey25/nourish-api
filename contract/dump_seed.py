@@ -92,8 +92,10 @@ emit("residents", res_cols, conn.execute("SELECT * FROM residents ORDER BY id"),
 
 emit("meals", ["id", "resident_id", "meal_date", "meal_type", "status"],
      conn.execute("SELECT * FROM meals ORDER BY id"), {"meal_date": date_expr})
+# In SQLite's own row order (the order the seed inserted them), not sorted by id. The 30-day
+# history adds floating point numbers up in this order, and a different order changes the last digit.
 emit("meal_items", ["meal_id", "menu_item_id", "servings"],
-     conn.execute("SELECT * FROM meal_items ORDER BY meal_id, menu_item_id"))
+     conn.execute("SELECT * FROM meal_items ORDER BY rowid"))
 emit("intake_records", ["meal_id", "menu_item_id", "percent_eaten"],
      conn.execute("SELECT * FROM intake_records ORDER BY meal_id, menu_item_id"))
 emit("weight_logs", ["id", "resident_id", "log_date", "weight_kg"],

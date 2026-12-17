@@ -71,6 +71,6 @@ public class HealthController { // public = visible everywhere; the class name m
         // "new" creates one object. The order of values matches the record: ok, mode, model.
         // Becomes: {"ok":true,"mode":"mock","model":"gemini-3.8-flash"}
         // The last two come from application.properties, through NourishProperties.
-        return new HealthResponse(true, props.mode(), props.gemini().model());
+        return new HealthResponse(true, props.effectiveMode(), props.gemini().model());
     }
 }

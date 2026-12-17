@@ -9,10 +9,13 @@ import org.testcontainers.utility.DockerImageName;
 @TestConfiguration(proxyBeanMethods = false)
 class TestcontainersConfiguration {
 
+	// A fixed version, not "latest", so a new Postgres release cannot break the tests overnight.
+	// Azure Database for PostgreSQL can run 16 too.
+	static final String POSTGRES_IMAGE = "postgres:16-alpine";
+
 	@Bean
 	@ServiceConnection
 	PostgreSQLContainer postgresContainer() {
-		return new PostgreSQLContainer(DockerImageName.parse("postgres:latest"));
+		return new PostgreSQLContainer(DockerImageName.parse(POSTGRES_IMAGE));
 	}
-
 }

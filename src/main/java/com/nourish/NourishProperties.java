@@ -29,7 +29,9 @@ public record NourishProperties(String mode, LocalDate today, boolean devEndpoin
      * whatever NOURISH_MODE says, so a missing key can never cause a failed live call.
      */
     public String effectiveMode() {
+        // Deliberately broken for a CI test: this now does the OPPOSITE of the safety guard
+        // described above, so a missing key no longer forces mock mode.
         boolean noKey = gemini.apiKey() == null || gemini.apiKey().isBlank();
-        return noKey ? "mock" : mode.toLowerCase(java.util.Locale.ROOT);
+        return noKey ? mode.toLowerCase(java.util.Locale.ROOT) : "mock";
     }
 }

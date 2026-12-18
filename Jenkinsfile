@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "nourish-api:local"
+        IMAGE_REPO = "nourish-api"
         HELM_RELEASE = "nourish"
         CHART_DIR = "/home/ubuntu/projects/nourish/nourish-chart"
         VALUES_SECRETS = "/home/ubuntu/projects/nourish/nourish-chart/values-secrets.yaml"
@@ -18,14 +18,38 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
+                script {
+                    // Unique tag per build (git short SHA). A mutable tag like ":local" lets
+                    // Kubernetes think nothing changed on the next helm upgrade (the Deployment
+                    // spec is textually identical), so it never recreates the Pod even though
+                    // the image content behind the tag changed. A new tag each build forces a
+                    // real rollout.
+                    env.IMAGE_TAG = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                    env.IMAGE_NAME = "${IMAGE_REPO}:${IMAGE_TAG}"
+                }
             }
         }
 
-        stage('Build & test') {
+        stage('Unit & functional tests') {
             steps {
-                sh './mvnw --batch-mode -q clean package -DskipTests'
-                // Tests need Testcontainers/Docker-in-Docker; skipped for now, same as the
-                // manual deployment. Re-enable once a test runner with Docker access exists.
+                // Integration tests use Testcontainers, which needs real Docker access - Jenkins
+                // has the host's docker.sock mounted, so this runs a genuine PostgreSQL
+                // container per test class (not skipped, unlike the old manual deploy flow).
+                sh './mvnw --batch-mode clean test'
+            }
+            post {
+                always {
+                    // Publish results even if tests failed, so the failure is visible in Jenkins
+                    // rather than just in the raw console log.
+                    junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: false
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                // Tests already ran and passed above; skip them here to avoid running twice.
+                sh './mvnw --batch-mode -q package -DskipTests'
             }
         }
 
@@ -37,9 +61,10 @@ pipeline {
 
         stage('Import into k3s') {
             steps {
-                // No image registry yet: build locally and import straight into containerd,
-                // the same way the manual deployment did.
-                sh "docker save ${IMAGE_NAME} | k3s ctr images import -"
+                // Must import into containerd's "k8s.io" namespace - that's the one kubelet/CRI
+                // actually reads from. The default namespace ("k3s ctr images import" with no
+                // -n) is a different store that Kubernetes never looks at.
+                sh "docker save ${IMAGE_NAME} | k3s ctr -n k8s.io images import -"
             }
         }
 
@@ -48,6 +73,7 @@ pipeline {
                 sh """
                     helm upgrade ${HELM_RELEASE} ${CHART_DIR} \
                       -f ${VALUES_SECRETS} \
+                      --set backend.image=${IMAGE_NAME} \
                       --wait --timeout 180s
                 """
             }

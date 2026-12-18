@@ -13,6 +13,11 @@ class VisionConfig {
 
     @Bean
     Vision vision(NourishProperties properties) {
+        // effectiveMode() returns "mock" whenever there is no Gemini key, whatever NOURISH_MODE
+        // says, so a missing key can never cause a failed live call.
+        if ("live".equals(properties.effectiveMode())) {
+            return new GeminiVision(properties);
+        }
         return new MockVision();
     }
 }

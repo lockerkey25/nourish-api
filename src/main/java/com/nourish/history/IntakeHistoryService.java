@@ -194,6 +194,11 @@ public class IntakeHistoryService {
             }
         }
 
+        // Weight has its own rule: it can fall even when the logged meals look fine.
+        if (WeightTrend.significantLoss(java.util.Arrays.asList(weights))) {
+            severe.add("Weight loss");
+        }
+
         List<Integer> mealsLogged = mealsOnDay.stream().map(Set::size).toList();
         List<Integer> mealsMissed = new ArrayList<>();
         int missedTotal = 0;

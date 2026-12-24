@@ -35,3 +35,10 @@ For the Spring comparison, either (a) inject a fixed `Clock` set to the `CAPTURE
 - Verified: two consecutive runs produce byte-identical files.
 - IDs come from SQLite autoincrement on a fresh DB; Spring/Postgres must be seeded so the same rows get the same ids (use the dumped seed, not a re-implemented generator. Java's `Random(42)` differs from Python's).
 - Mock-mode text such as `(mock) Gemini was not called…` is part of the contract. Port `_mock()` faithfully.
+
+## Deliberate differences
+
+Java now does something Python did not. The recordings stay as Python gave them.
+
+- `summary.severe_alerts` can contain `"Weight loss"` (5% or more within 30 days). The comparison
+  removes that one entry; `WeightTrendTest` and `WeightAlertRouteTest` check it instead.

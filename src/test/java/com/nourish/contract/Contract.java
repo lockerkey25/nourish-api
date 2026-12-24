@@ -61,8 +61,21 @@ public final class Contract {
         if (expectedDetail != null && expectedDetail.isArray()) {
             return problems; // framework validation error: the status is enough
         }
-        compare("$", expected.body(), parse(actualBody), problems);
+        compare("$", expected.body(), withoutNewAlerts(parse(actualBody)), problems);
         return problems;
+    }
+
+    // Java has one alert Python never had (see README.md, "Deliberate differences").
+    // Only that one entry is removed, so every other alert must still match.
+    private static JsonNode withoutNewAlerts(JsonNode body) {
+        if (body.path("summary").path("severe_alerts") instanceof tools.jackson.databind.node.ArrayNode alerts) {
+            for (int i = alerts.size() - 1; i >= 0; i--) {
+                if (alerts.get(i).asString().equals("Weight loss")) {
+                    alerts.remove(i);
+                }
+            }
+        }
+        return body;
     }
 
     /**

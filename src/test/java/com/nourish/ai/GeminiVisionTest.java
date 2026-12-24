@@ -210,4 +210,47 @@ class GeminiVisionTest {
         assertThat(result.menuSuggestions()).containsExactly("Spinach");
         assertThat(result.summary()).isEqualTo("Iron intake is below target.");
     }
+
+    // ---------- incomplete replies: never fill a gap with a reassuring value ----------
+
+    @Test
+    void anItemWithoutAPercentIsLeftOutNotCountedAsZero(@TempDir java.nio.file.Path cacheDir) throws Exception {
+        String inner = """
+                {"same_tray":true,"before_quality":"ok","after_quality":"ok",
+                 "items":[{"menu_item_id":1,"visible_in_before":true,"confidence":"high"}],
+                 "extra_items":[]}""";
+
+        assertThat(analyze(inner, cacheDir).items()).isEmpty();
+    }
+
+    @Test
+    void missingChecksAreTreatedAsProblems(@TempDir java.nio.file.Path cacheDir) throws Exception {
+        TrayAnalysis analysis = analyze("""
+                {"items":[],"extra_items":[]}""", cacheDir);
+
+        assertThat(analysis.sameTray()).isFalse();
+        assertThat(analysis.beforeQuality()).isEqualTo(ImageQuality.UNKNOWN);
+        assertThat(analysis.afterQuality()).isEqualTo(ImageQuality.UNKNOWN);
+    }
+
+    @Test
+    void aReplyWithNoItemListIsAFailure(@TempDir java.nio.file.Path cacheDir) throws Exception {
+        assertThatThrownBy(() -> analyze("{}", cacheDir)).isInstanceOf(AnalysisUnavailableException.class);
+    }
+
+    @Test
+    void anEmptyHealthReplyIsAFailureNotAnAllClear(@TempDir java.nio.file.Path cacheDir) throws Exception {
+        HttpServer s = startServer(exchange -> respondGeminiText(exchange, "{}"));
+        GeminiVision vision = visionPointingAt(s, cacheDir);
+
+        assertThatThrownBy(() -> vision.assessHealth("profile", "nutrients", "signals"))
+                .isInstanceOf(AnalysisUnavailableException.class);
+    }
+
+    private TrayAnalysis analyze(String reply, java.nio.file.Path cacheDir) throws Exception {
+        HttpServer s = startServer(exchange -> respondGeminiText(exchange, reply));
+        return visionPointingAt(s, cacheDir)
+                .analyzeTray(1, List.of(menuItem(1, "Toast")), new byte[] {1}, new byte[] {2})
+                .analysis();
+    }
 }

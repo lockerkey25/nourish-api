@@ -295,8 +295,13 @@ public class GeminiVision implements Vision {
     // ---------- response mapping (snake_case JSON -> Java records) ----------
 
     private TrayAnalysis toTrayAnalysis(JsonNode n) {
+        requireList(n, "items");
         List<ItemEstimate> items = new ArrayList<>();
         for (JsonNode it : n.path("items")) {
+            // No answer is not "0% eaten". Leaving the item out makes AnalysisBuilder ask staff for it.
+            if (!it.path("percent_eaten").isNumber() || !it.path("visible_in_before").isBoolean()) {
+                continue;
+            }
             items.add(new ItemEstimate(
                     it.path("menu_item_id").asInt(),
                     it.path("visible_in_before").asBoolean(false),
@@ -316,14 +321,15 @@ public class GeminiVision implements Vision {
         }
         return new TrayAnalysis(
                 n.path("before_inventory").asText(""),
-                n.path("same_tray").asBoolean(true),
-                imageQuality(n.path("before_quality").asText("ok")),
-                imageQuality(n.path("after_quality").asText("ok")),
+                n.path("same_tray").asBoolean(false),
+                imageQuality(n.path("before_quality").asText("")),
+                imageQuality(n.path("after_quality").asText("")),
                 items, extras,
                 n.path("notes").asText(""));
     }
 
     private BeforeCheck toBeforeCheck(JsonNode n) {
+        requireList(n, "items");
         List<BeforeItemCheck> items = new ArrayList<>();
         for (JsonNode it : n.path("items")) {
             items.add(new BeforeItemCheck(
@@ -336,11 +342,15 @@ public class GeminiVision implements Vision {
         for (JsonNode e : n.path("extra_items")) extras.add(e.asText());
         return new BeforeCheck(
                 n.path("inventory").asText(""),
-                imageQuality(n.path("quality").asText("ok")),
+                imageQuality(n.path("quality").asText("")),
                 items, extras);
     }
 
     private HealthAssessment toHealthAssessment(JsonNode n) {
+        requireList(n, "flags"); // an empty list means "nothing to flag"; no list means no answer
+        if (n.path("summary").asText("").isBlank()) {
+            throw new AnalysisUnavailableException("incomplete response from Gemini: no summary");
+        }
         List<HealthAssessment.Flag> flags = new ArrayList<>();
         for (JsonNode f : n.path("flags")) {
             flags.add(new HealthAssessment.Flag(
@@ -359,6 +369,13 @@ public class GeminiVision implements Vision {
         return new HealthAssessment(flags, recs, menu, n.path("summary").asText(""));
     }
 
+    // Throwing makes the caller try the fallback model, and nothing incomplete gets cached.
+    private static void requireList(JsonNode n, String field) {
+        if (!n.path(field).isArray()) {
+            throw new AnalysisUnavailableException("incomplete response from Gemini: no " + field);
+        }
+    }
+
     private Confidence confidence(String s) {
         return switch (s == null ? "" : s.toLowerCase(Locale.ROOT)) {
             case "high" -> Confidence.HIGH;
@@ -373,7 +390,8 @@ public class GeminiVision implements Vision {
             case "partial" -> ImageQuality.PARTIAL;
             case "too_dark" -> ImageQuality.TOO_DARK;
             case "not_food" -> ImageQuality.NOT_FOOD;
-            default -> ImageQuality.OK;
+            case "ok" -> ImageQuality.OK;
+            default -> ImageQuality.UNKNOWN;
         };
     }
 

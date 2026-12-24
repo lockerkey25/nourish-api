@@ -7,6 +7,7 @@ import com.nourish.meal.MealRepository;
 import com.nourish.resident.Resident;
 import com.nourish.resident.ResidentRepository;
 import com.nourish.web.ApiException;
+import com.nourish.web.RateLimited;
 import java.io.IOException;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -37,6 +38,7 @@ public class AnalysisController {
     }
 
     /** Looks at the BEFORE photo only: checks the diet rules and what is visible on the tray. */
+    @RateLimited
     @PostMapping("/api/meals/{mealId}/check-before")
     public BeforeCheckResponse checkBefore(@PathVariable int mealId, @RequestPart("before") MultipartFile before) {
         Meal meal = meals.find(mealId).orElseThrow(() -> ApiException.notFound("meal not found"));
@@ -53,6 +55,7 @@ public class AnalysisController {
     }
 
     /** Compares the BEFORE and AFTER photos and returns an estimate for staff to review. */
+    @RateLimited
     @PostMapping("/api/meals/{mealId}/analyze")
     public AnalyzeResponse analyze(@PathVariable int mealId, @RequestPart("before") MultipartFile before,
             @RequestPart("after") MultipartFile after) {
